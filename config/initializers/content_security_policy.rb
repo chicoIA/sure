@@ -82,7 +82,9 @@ Rails.application.configure do
   # nonces only cover <style> elements, not inline style="..." attributes,
   # so it would give no benefit there and just make it look like inline
   # styles need per-element upkeep they don't.
-  config.content_security_policy_nonce_generator = ->(request) { request.session.id.to_s }
+  # A first visit (an invitation or password reset link) has no session id yet;
+  # an empty nonce would make the browser block every script on that page.
+  config.content_security_policy_nonce_generator = ->(request) { request.session.id&.to_s.presence || SecureRandom.hex(16) }
   config.content_security_policy_nonce_directives = %w[script-src]
 
   # CSP_REPORT_ONLY=true sends the same policy as

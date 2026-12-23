@@ -18,6 +18,17 @@ class ContentSecurityPolicyTest < ActionDispatch::IntegrationTest
     assert_includes csp, "frame-ancestors 'self'"
   end
 
+  test "a first visit straight to sign-up or password reset gets a nonce" do
+    [ new_registration_url, new_password_reset_url ].each do |url|
+      reset!
+      get url
+
+      nonce = csp_directive("script-src").join(" ")[/'nonce-([0-9a-f]+)'/, 1]
+      assert nonce, "no nonce on #{url}"
+      assert_select "script:not([src])[nonce=?]", nonce, minimum: 1
+    end
+  end
+
   test "the browser may not load anything from another host" do
     sign_in users(:family_admin)
     get root_path

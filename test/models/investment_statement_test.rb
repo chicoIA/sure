@@ -2,6 +2,8 @@ require "test_helper"
 
 class InvestmentStatementTest < ActiveSupport::TestCase
   setup do
+    # Without a chosen price provider every security reports :provider, not :stale_price.
+    Setting.stubs(:enabled_securities_providers).returns([ "yahoo_finance" ])
     @family = families(:empty)
     # families(:empty) defaults to currency "USD"
     @statement = InvestmentStatement.new(@family, user: nil)

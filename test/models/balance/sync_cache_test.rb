@@ -233,7 +233,7 @@ class Balance::SyncCacheTest < ActiveSupport::TestCase
     assert_equal [ "EUR->USD", "GBP->USD" ], log.metadata["missing_rate_pairs"].sort
   end
 
-  test "labels missing-rate debug entries with Frankfurter when Twelve Data has no key" do
+  test "labels missing-rate debug entries with the configured provider even without its key" do
     @account.entries.create!(
       date: Date.current,
       name: "EUR Transaction",
@@ -249,7 +249,7 @@ class Balance::SyncCacheTest < ActiveSupport::TestCase
       Balance::SyncCache.new(@account).send(:converted_entries)
     end
 
-    assert_equal "frankfurter", DebugLogEntry.order(:created_at).last.provider_key
+    assert_equal "twelve_data", DebugLogEntry.order(:created_at).last.provider_key
   end
 
   test "records no debug log entry when every entry converts" do
