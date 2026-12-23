@@ -5,7 +5,6 @@ class ApplicationController < ActionController::Base
           PreviewGateable
   include Pundit::Authorization
   include CodespacesForgeryProtection
-  include WebUsageTracking
 
   include Pagy::Backend
 

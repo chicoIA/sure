@@ -54,25 +54,9 @@ pt-BR:
       uploaded: Enviado por você
       yandex: Do Yandex
     logo_field:
-      current: atual
-      domain_needed: Informe o domínio da instituição, como bb.com.br, para escolher um ícone.
-      empty: Nenhum ícone encontrado para este domínio. Envie o seu abaixo.
-      pick: Escolher ícone
       pending: Aplicado ao salvar
       remove: Remover
       removal: Removido ao salvar; o ícone automático volta
-      searching: Buscando…
-    logo_options:
-      size: "%{size} px"
-      sources:
-        appstore: App Store
-        brandfetch: Brandfetch
-        duckduckgo: DuckDuckGo
-        google: Google
-        googleplay: Google Play
-        rustore: RuStore
-        yandex: Yandex
-      stored: Ícone salvo
     set_default:
       depository_only: Somente contas bancárias e de cartão de crédito podem ser definidas como padrão.
     destroy:
@@ -94,8 +78,6 @@ pt-BR:
       institution_domain_label: Domínio da instituição
       institution_domain_placeholder: "ex.: bb.com.br"
       institution_domain_hint: Usado para encontrar o ícone da instituição.
-      institution_domain_missing_logo_key_hint: Usado para encontrar o ícone da instituição. Os logotipos do Brandfetch não estão disponíveis porque nenhum Client ID do Brandfetch está configurado.
-      institution_domain_settings_link: Adicione um nas configurações de auto-hospedagem
       logo_label: Ícone
       logo_hint: Ou envie sua própria imagem PNG, JPEG, GIF, WebP ou ICO de até 1 MB. Ela substitui o logotipo do Brandfetch.
       notes_label: Observações

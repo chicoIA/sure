@@ -782,7 +782,6 @@ class PropertiesControllerTest < ActionDispatch::IntegrationTest
 
     assert_response :success
     assert_select "[data-controller=account-logo-picker]", 0
-    assert_select "form##{dom_id(@account, :logo_options)}", 0
   end
 
   # Chimnie (UK, UPRN-based) lookups

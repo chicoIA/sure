@@ -45,16 +45,11 @@ gem "sidekiq-unique-jobs"
 # Monitoring
 gem "vernier"
 gem "rack-mini-profiler"
+# Never initialized in this fork (no config/initializers/sentry.rb), so the
+# Sentry.capture_* calls left in upstream code send nothing.
 gem "sentry-ruby"
 gem "sentry-rails"
 gem "sentry-sidekiq"
-gem "posthog-rails", "~> 3.26.0", require: false
-gem "logtail-rails"
-if ENV["SKYLIGHT_ENABLED"] == "true"
-  gem "skylight", group: :development, require: false
-else
-  gem "skylight", group: :production
-end
 
 # Active Storage
 gem "aws-sdk-s3", "~> 1.208.0", require: false
@@ -80,7 +75,6 @@ gem "faraday"
 gem "faraday-retry"
 gem "faraday-multipart"
 gem "inline_svg"
-gem "octokit"
 gem "pagy"
 gem "rails-i18n"
 gem "rails-settings-cached"

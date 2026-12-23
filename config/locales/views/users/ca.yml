@@ -23,7 +23,6 @@ ca:
       member: Membre
       super_admin: Superadministrador/a
     user_menu:
-      changelog: Registre de canvis
       contact: Contacte
       feedback: Comentaris
       log_out: Tanca la sessió

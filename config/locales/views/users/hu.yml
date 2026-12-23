@@ -18,7 +18,6 @@ hu:
     user_menu:
       version: Verzió
       settings: Beállítások
-      changelog: Változásnapló
       feedback: Visszajelzés
       contact: Kapcsolat
       log_out: Kijelentkezés

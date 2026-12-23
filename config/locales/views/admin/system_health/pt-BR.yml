@@ -116,38 +116,12 @@ pt-BR:
           disabled: Desativado neste processo
           not_checked: Não verificado
         notes:
-          environment_disabled: A integração carregada está desativada neste ambiente Rails.
-          explicitly_disabled: SKYLIGHT_ENABLED desativa explicitamente a instrumentação.
           self_hosted_checkout_disabled: O checkout de assinaturas e o portal de cobrança ficam desativados no modo auto-hospedado. Os webhooks do Stripe ainda podem ser configurados; os IDs de preço do checkout não são necessários aqui.
-          browser_analytics_disabled: A análise de dados no navegador está desativada neste ambiente. Isso não desativa o cliente de servidor configurado separadamente.
-          shared_feedback_configured: O feedback auto-hospedado tem um projeto próprio incluído e é ativado pela configuração dele. Ele não exige uma POSTHOG_KEY do operador. A recusa (opt-out) no navegador e a disponibilidade do SDK não são verificadas.
-          shared_feedback_disabled: O projeto separado de feedback auto-hospedado está desativado pela configuração de feedback ou de ambiente. Isso não desativa a análise de dados do próprio operador.
-          production_only: Pela configuração atual da aplicação, esta integração só é usada em produção.
         services:
-          langfuse:
-            title: Langfuse
-            description: Rastreamento de IA e relatórios de avaliação opcionais. Esta verificação não envia rastros nem requisições de avaliação.
-            guidance: Defina LANGFUSE_PUBLIC_KEY e LANGFUSE_SECRET_KEY juntas. LANGFUSE_HOST é opcional. Reinicie os serviços afetados depois de alterar essas configurações.
-          sentry:
-            title: Sentry
-            description: Relatórios opcionais de erros e desempenho. O inicializador atual ativa os relatórios apenas em produção.
-            guidance: Defina SENTRY_DSN e reinicie os serviços afetados. Esta verificação analisa a configuração do SDK carregado sem capturar erros nem enviar eventos.
-          skylight:
-            title: Skylight
-            description: Instrumentação opcional de desempenho da aplicação. A presença da configuração não confirma que o agente está em execução ou enviando dados.
-            guidance: Defina SKYLIGHT_AUTHENTICATION e confirme que o Skylight está carregado no ambiente Rails desejado. SKYLIGHT_ENABLED=false desativa a instrumentação; a flag sozinha não carrega a gem. Reinicie após as alterações.
           stripe:
             title: Stripe
             description: Cobrança de assinaturas e webhooks de pagamento opcionais. Esta verificação não cria um cliente do Stripe, não valida credenciais nem faz requisições de pagamento.
             guidance: Defina STRIPE_SECRET_KEY e STRIPE_WEBHOOK_SECRET juntas. O checkout de assinaturas gerenciadas também precisa de STRIPE_MONTHLY_PRICE_ID e STRIPE_ANNUAL_PRICE_ID.
-          posthog:
-            title: PostHog
-            description: Análise de dados opcional do próprio operador, usando a configuração carregada na inicialização. Estar configurado não significa que um usuário consentiu com a análise de dados.
-            guidance: Defina POSTHOG_KEY e um POSTHOG_HOST não vazio, ou deixe o host sem definir para usar o padrão. A análise de dados no navegador exige produção ou POSTHOG_DEVELOPMENT_ENABLED em desenvolvimento. POSTHOG_FEEDBACK_ENABLED controla o feedback auto-hospedado separado, não a análise de dados do operador.
-          logtail:
-            title: Logtail
-            description: Encaminhamento opcional de logs de produção. Quando não está configurado, a aplicação continua registrando os logs na saída padrão.
-            guidance: Defina LOGTAIL_API_KEY e LOGTAIL_INGESTING_HOST juntas e reinicie os serviços afetados. Esta verificação não emite nenhum log de teste.
       configuration:
         description: Configuração visível para este processo web. Estas verificações não enviam e-mails, não contatam provedores nem enviam ou baixam arquivos. Configurado significa que as configurações estão presentes, não que o envio, o acesso aos provedores ou o acesso ao armazenamento foram verificados.
         statuses:

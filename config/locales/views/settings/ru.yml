@@ -36,7 +36,6 @@ ru:
       tags_label: Теги
       transactions_section_title: Операции
       users_label: Пользователи
-      whats_new_label: Что нового
       background_jobs_label: Фоновые задачи
       system_health_label: Состояние системы
     settings_nav_link_large:

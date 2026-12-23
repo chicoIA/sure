@@ -15,9 +15,6 @@ uk:
         transactions: Транзакції
         bills: Платежі
         plan: План
-      release_highlight:
-        title: Що нового
-        done: Зрозуміло
     auth:
       existing_account: Вже маєте обліковий запис?
       no_account: Вперше на %{product_name}?

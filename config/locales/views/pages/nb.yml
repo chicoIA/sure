@@ -1,8 +1,6 @@
 ---
 nb:
   pages:
-    changelog:
-      title: Hva er nytt
     dashboard:
       cashflow_preview:
         node_labels:
@@ -13,15 +11,6 @@ nb:
         title: Nytt Sankey-diagram
         preview: Forhåndsversjon
         preview_tooltip: Dette vil erstatte visualiseringen over, siden det bruker et nytt delt API med mobilklienten i Swift.
-        feedback_prompt: Sammenlign dette diagrammet med originalen over, og si fra hvis det ser annerledes ut bortsett fra sorteringen.
-        positive: Ser riktig ut
-        negative: Noe ser feil ut
-        feedback_title: Tilbakemelding på kontantstrømdiagrammet
-        feedback_loading: Laster inn tilbakemeldingsskjema …
-        feedback_unavailable: Tilbakemelding er ikke tilgjengelig akkurat nå. Prøv igjen senere.
-        feedback_thanks: Takk for at du hjelper oss med å forbedre diagrammet!
-        feedback_privacy: Svaret ditt sendes til PostHog. Beskriv problemet uten kontonumre, saldoer eller andre private økonomiske opplysninger.
-        feedback_submit: Send tilbakemelding
         opt_in_title: "Vis det nye diagrammet"
         opt_in_description: "Sammenlign et eksperimentelt Sankey-diagram med diagrammet ovenfor. Du kan slå dette av når som helst."
         group_by_label: "Vis flyt etter"
@@ -184,9 +173,6 @@ nb:
       setup_guide_hint: Følg den komplette Docker-oppsettsveiledningen vår for å konfigurere Redis
       refresh_hint: Når du har konfigurert Redis, laster du inn denne siden på nytt for å fortsette.
       refresh_page: Last inn siden på nytt
-    release_notes_unavailable:
-      name: Versjonsmerknader er ikke tilgjengelige
-      body_html: <p>Kan ikke hente de nyeste versjonsmerknadene akkurat nå. Prøv igjen senere, eller gå direkte til <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>utgivelsessiden vår på GitHub</a>.</p>
     privacy:
       title: Personvernerklæring
       heading: Personvernerklæring

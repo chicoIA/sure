@@ -55,8 +55,6 @@ ru:
       institution_domain_label: Домен учреждения
       institution_domain_placeholder: например, sberbank.ru
       institution_domain_hint: Используется, чтобы найти иконку учреждения.
-      institution_domain_missing_logo_key_hint: Используется, чтобы найти иконку учреждения. Логотипы Brandfetch недоступны, потому что не задан Client ID Brandfetch.
-      institution_domain_settings_link: Задать в настройках Self-Hosting
       logo_label: Иконка
       logo_hint: Или загрузите свою картинку PNG, JPEG, GIF, WebP или ICO до 1 МБ. Она заменяет логотип Brandfetch.
       institution_name_label: Название учреждения
@@ -109,25 +107,9 @@ ru:
       uploaded: Загружена вами
       yandex: Из Яндекса
     logo_field:
-      current: сейчас
-      domain_needed: Введите домен учреждения, например tbank.ru, чтобы подобрать иконку.
-      empty: Для этого домена иконок не нашлось. Загрузите свою ниже.
-      pick: Подобрать иконку
       pending: Применится после сохранения
       remove: Удалить
       removal: Удалится после сохранения, вернётся автоматическая иконка
-      searching: Ищем…
-    logo_options:
-      size: "%{size} px"
-      sources:
-        appstore: App Store
-        brandfetch: Brandfetch
-        duckduckgo: DuckDuckGo
-        google: Google
-        googleplay: Google Play
-        rustore: RuStore
-        yandex: Яндекс
-      stored: Сохранённая иконка
     set_default:
       depository_only: По умолчанию можно установить только денежные счета и счета
         кредитных карт.

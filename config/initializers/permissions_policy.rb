@@ -26,3 +26,6 @@ end
 
 Rails.application.config.action_dispatch.default_headers["Permissions-Policy"] =
   disabled_features.map { |feature| "#{feature}=()" }.join(", ")
+
+# Links out of the app don't tell the other site where this server is.
+Rails.application.config.action_dispatch.default_headers["Referrer-Policy"] = "same-origin"

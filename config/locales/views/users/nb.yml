@@ -23,7 +23,6 @@ nb:
       aria_label: Åpne kontomenyen
       version: Versjon
       settings: Innstillinger
-      changelog: Endringslogg
       feedback: Tilbakemelding
       contact: Kontakt
       log_out: Logg ut

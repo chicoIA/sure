@@ -1478,7 +1478,6 @@ class AccountTest < ActiveSupport::TestCase
     Setting.stubs(:brand_fetch_client_id).returns("test-client-id")
     @account.update!(institution_domain: "tbank.ru")
     @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "mine.png")
-    Account::LogoFetcher.any_instance.expects(:fetch).never
 
     assert @account.choose_logo("brandfetch")
     assert @account.reload.logo_brandfetch?
@@ -1486,12 +1485,7 @@ class AccountTest < ActiveSupport::TestCase
     assert @account.choose_logo("stored")
     assert @account.reload.logo_automatic?
     assert @account.logo.attached?
-  end
-
-  test "choose_logo downloads a picked icon by its key" do
-    Account::LogoFetcher.any_instance.expects(:fetch).with(source: "appstore:123").returns(true)
-
-    assert @account.choose_logo("appstore:123")
+    assert_not @account.choose_logo("appstore:123"), "nothing is downloaded"
   end
 
   test "removing the stored logo brings back the fallback" do
@@ -1506,29 +1500,6 @@ class AccountTest < ActiveSupport::TestCase
     assert_equal @account.fallback_logo_url, @account.logo_url
   end
 
-  test "clearing the domain drops an automatic icon but keeps an uploaded one" do
-    @account.update!(institution_domain: "tbank.ru")
-    @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "tbank.ru.png",
-                         metadata: { "logo_source" => "google", "logo_key" => "google", "logo_auto" => true })
-    @account.update!(institution_domain: "")
-    assert_not @account.reload.logo.attached?
-
-    @account.update!(institution_domain: "tbank.ru")
-    @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "mine.png")
-    @account.update!(institution_domain: "")
-    assert @account.reload.logo.attached?
-  end
-
-  test "stored_logo? matches a favicon key only for the domain it was fetched for" do
-    @account.update!(institution_domain: "tbank.ru")
-    @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "tbank.ru.png",
-                         metadata: { "logo_source" => "google", "logo_key" => "google" })
-    assert @account.stored_logo?("google")
-
-    @account.institution_domain = "sberbank.ru"
-    assert_not @account.stored_logo?("google")
-  end
-
   test "a stored logo from before the upload check does not block saves" do
     # Attached around the validation, as a logo stored before it existed.
     blob = ActiveStorage::Blob.create_and_upload!(io: StringIO.new("<svg/>"), filename: "old.svg", content_type: "image/svg+xml")
@@ -1536,16 +1507,6 @@ class AccountTest < ActiveSupport::TestCase
     assert @account.reload.logo.attached?
 
     assert @account.update(name: "Renamed")
-  end
-
-  test "clearing the domain keeps the automatic icon when the provider supplies one" do
-    @account.update!(institution_domain: "tbank.ru")
-    @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "tbank.ru.png",
-                         metadata: { "logo_source" => "google", "logo_key" => "google", "logo_auto" => true })
-    @account.stubs(:provider).returns(stub(institution_domain: "tbank.ru"))
-
-    assert_enqueued_with(job: AccountLogoFetchJob) { @account.update!(institution_domain: "") }
-    assert @account.reload.logo.attached?
   end
 
   test "uploading or removing a logo touches the account" do
@@ -1565,35 +1526,6 @@ class AccountTest < ActiveSupport::TestCase
     assert @account.choose_logo("remove")
     assert_not @account.reload.logo.attached?
     assert @account.logo_automatic?
-  end
-
-  test "only empty or automatically picked logos are fetched automatically" do
-    @account.update!(institution_domain: "tbank.ru")
-    assert @account.logo_auto_fetchable?
-
-    @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "mine.png")
-    assert_not @account.logo_auto_fetchable?, "an uploaded logo stays"
-
-    @account.logo.attach(io: file_fixture("square-placeholder.png").open, filename: "tbank.ru.png",
-                         metadata: { "logo_source" => "google", "logo_auto" => true })
-    assert @account.logo_auto_fetchable?
-
-    @account.update!(logo_selection: "brandfetch")
-    assert_not @account.logo_auto_fetchable?, "a chosen Brandfetch logo stays"
-
-    @account.update!(logo_selection: "automatic", institution_domain: nil)
-    assert_not @account.logo_auto_fetchable?
-  end
-
-  test "setting or changing the institution domain fetches a logo in the background" do
-    assert_enqueued_with(job: AccountLogoFetchJob, args: [ @account ]) do
-      @account.update!(institution_domain: "tbank.ru")
-    end
-
-    assert_no_enqueued_jobs(only: AccountLogoFetchJob) do
-      @account.update!(name: "Renamed")
-      @account.update!(institution_domain: nil)
-    end
   end
 
   private

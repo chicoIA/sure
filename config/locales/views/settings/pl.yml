@@ -38,7 +38,6 @@ pl:
       tags_label: Tagi
       transactions_section_title: Transakcje
       users_label: Użytkownicy
-      whats_new_label: Co nowego
     settings_nav_link_large:
       next: Dalej
       previous: Wstecz

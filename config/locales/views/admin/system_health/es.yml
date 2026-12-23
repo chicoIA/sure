@@ -116,38 +116,12 @@ es:
           disabled: Desactivado en este proceso
           not_checked: Sin verificar
         notes:
-          environment_disabled: La integración cargada está desactivada en este entorno de Rails.
-          explicitly_disabled: SKYLIGHT_ENABLED desactiva explícitamente la instrumentación.
           self_hosted_checkout_disabled: El pago de suscripciones y el portal de facturación están desactivados en modo autoalojado. Los webhooks de Stripe se pueden configurar igualmente; aquí no hacen falta los ID de precio del pago.
-          browser_analytics_disabled: La analítica del navegador está desactivada en este entorno. Esto no desactiva el cliente de servidor, que se configura aparte.
-          shared_feedback_configured: Los comentarios en instalaciones autoalojadas tienen un proyecto incluido aparte y se activan según su propia configuración. No necesitan una POSTHOG_KEY del operador. No se comprueban la exclusión voluntaria en el navegador ni la disponibilidad del SDK.
-          shared_feedback_disabled: El proyecto aparte de comentarios autoalojados está desactivado por su ajuste de comentarios o de entorno. Esto no desactiva la analítica propia del operador.
-          production_only: Con la configuración actual de la aplicación, esta integración solo se usa en producción.
         services:
-          langfuse:
-            title: Langfuse
-            description: Trazas de IA e informes de evaluación opcionales. Esta comprobación no envía trazas ni peticiones de evaluación.
-            guidance: Define LANGFUSE_PUBLIC_KEY y LANGFUSE_SECRET_KEY juntas. LANGFUSE_HOST es opcional. Reinicia los servicios afectados después de cambiar estos ajustes.
-          sentry:
-            title: Sentry
-            description: Informes opcionales de errores y rendimiento. El inicializador actual solo los activa en producción.
-            guidance: Define SENTRY_DSN y reinicia los servicios afectados. Esto comprueba la configuración del SDK cargado sin capturar ningún error ni enviar eventos.
-          skylight:
-            title: Skylight
-            description: Instrumentación opcional del rendimiento de la aplicación. Que haya configuración no confirma que el agente esté en marcha ni enviando datos.
-            guidance: Define SKYLIGHT_AUTHENTICATION y asegúrate de que Skylight se carga en el entorno de Rails previsto. SKYLIGHT_ENABLED=false desactiva la instrumentación; el indicador por sí solo no carga la gema. Reinicia después de los cambios.
           stripe:
             title: Stripe
             description: Facturación de suscripciones y webhooks de pago opcionales. Esta comprobación no crea un cliente de Stripe, no valida credenciales ni hace peticiones de pago.
             guidance: Define STRIPE_SECRET_KEY y STRIPE_WEBHOOK_SECRET juntas. El pago de suscripciones gestionado también necesita STRIPE_MONTHLY_PRICE_ID y STRIPE_ANNUAL_PRICE_ID.
-          posthog:
-            title: PostHog
-            description: Analítica opcional propia del operador, con la configuración cargada al arrancar. Configurado no significa que un usuario haya dado su consentimiento a la analítica.
-            guidance: Define POSTHOG_KEY y un POSTHOG_HOST no vacío, o deja el host sin definir para usar el predeterminado. La analítica del navegador necesita producción, o POSTHOG_DEVELOPMENT_ENABLED en desarrollo. POSTHOG_FEEDBACK_ENABLED controla los comentarios autoalojados, que van aparte, no la analítica del operador.
-          logtail:
-            title: Logtail
-            description: Reenvío opcional de registros en producción. Si no está configurado, la aplicación sigue escribiendo los registros en la salida estándar.
-            guidance: Define LOGTAIL_API_KEY y LOGTAIL_INGESTING_HOST juntas y reinicia los servicios afectados. Esta comprobación no emite ningún registro de prueba.
       configuration:
         description: Configuración visible para este proceso web. Estas comprobaciones no envían correos, no contactan con proveedores ni suben o descargan archivos. Configurado significa que los ajustes están presentes, no que se haya verificado el envío, el acceso al proveedor o el acceso al almacenamiento.
         statuses:

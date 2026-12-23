@@ -372,9 +372,6 @@ Rails.application.routes.draw do
 
   get "exports/archive/:token", to: "archived_exports#show", as: :archived_export
 
-  get "changelog", to: "pages#changelog"
-  get "release_highlight", to: "release_highlights#show"
-  patch "release_highlight/dismiss", to: "release_highlights#dismiss"
   get "feedback", to: "pages#feedback"
   get "dashboard/cash_flow", to: "cash_flows#show", as: :dashboard_cash_flow
   patch "dashboard/preferences", to: "pages#update_preferences"
@@ -751,7 +748,6 @@ Rails.application.routes.draw do
   resources :accounts, only: %i[index new show destroy], shallow: true do
     member do
       post :sync
-      get :logo_options
       get :sparkline
       patch :toggle_active
       patch :toggle_exclude_from_reports
@@ -766,7 +762,6 @@ Rails.application.routes.draw do
 
     collection do
       post :sync_all
-      get :logo_options, action: :new_logo_options
       patch :reorder
     end
 

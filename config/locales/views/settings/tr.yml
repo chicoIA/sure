@@ -36,7 +36,6 @@ tr:
       tags_label: Etiketler
       transactions_section_title: İşlemler
       users_label: Kullanıcılar
-      whats_new_label: Yenilikler
       background_jobs_label: Arka plan işleri
       system_health_label: Sistem durumu
     settings_nav_link_large:

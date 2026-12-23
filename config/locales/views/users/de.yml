@@ -21,7 +21,6 @@ de:
       super_admin: Super-Admin
     user_menu:
       aria_label: Kontomenü öffnen
-      changelog: Änderungen
       contact: Kontakt
       feedback: Feedback
       log_out: Abmelden

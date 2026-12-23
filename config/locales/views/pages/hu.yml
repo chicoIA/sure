@@ -24,8 +24,6 @@ hu:
       setup_guide_hint: Kövesd az átfogó Docker beállítási útmutatónkat a Redis konfigurálásához
       refresh_hint: "Ha konfigurálta a Redis-t, frissítsd ezt az oldalt a folytatáshoz."
       refresh_page: Oldal frissítése
-    changelog:
-      title: Újdonságok
     privacy:
       title: Adatvédelmi irányelvek
       heading: Adatvédelmi irányelvek

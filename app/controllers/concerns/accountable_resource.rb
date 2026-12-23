@@ -43,7 +43,7 @@ module AccountableResource
     Account.transaction do
       # A new account has no sales to restate, so it starts on the default method.
       @account = Current.family.accounts.create_and_sync(
-        account_params.except(:return_to, :opening_balance_date, :cost_basis_method).merge(owner: Current.user, logo_chosen: logo_chosen?),
+        account_params.except(:return_to, :opening_balance_date, :cost_basis_method).merge(owner: Current.user),
         opening_balance_date: opening_balance_date
       )
       @account.lock_saved_attributes!
@@ -93,7 +93,6 @@ module AccountableResource
     previous_cost_basis_method = @account.cost_basis_method
     # An uploaded logo is meant to be seen, so it takes over from Brandfetch.
     update_params[:logo_selection] = "automatic" if account_params[:logo].present?
-    @account.logo_chosen = logo_chosen?
 
     # The balance change and the attribute update are one form, so they commit
     # or roll back as one. `set_current_balance` writes a valuation and the
@@ -179,12 +178,6 @@ module AccountableResource
       params.dig(:account, :logo_choice).presence
     end
 
-    # An icon picked or uploaded in the form wins over the automatic fetch
-    # that a new domain would otherwise queue.
-    def logo_chosen?
-      logo_choice.present? || account_params[:logo].present?
-    end
-
     # The icon picked in the form downloads only on save, after the account
     # committed, and an upload in the same submit wins over it.
     def apply_logo_choice
@@ -192,9 +185,6 @@ module AccountableResource
       return if @account.choose_logo(logo_choice)
 
       flash[:alert] = t("accounts.update.logo_not_applied")
-      # The choice held back the automatic fetch; with it gone, that fetch
-      # replaces or drops an automatic icon left from an earlier domain.
-      AccountLogoFetchJob.perform_paced(@account)
     end
 
     # The account the 422 form renders when the exception carried none.

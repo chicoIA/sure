@@ -256,7 +256,6 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "tools/call sent as notification does not execute" do
-    Usage.expects(:capture).with("mcp_call_served_daily").never
     with_mcp_env do
       post "/mcp", params: jsonrpc_notification("tools/call", { name: "get_balance_sheet", arguments: {} }).to_json,
            headers: mcp_headers(@token)
@@ -593,7 +592,6 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   # -- tools/call --
 
   test "tools/call rejects a preview tool for a user without preview features" do
-    Usage.expects(:capture).with("mcp_call_served_daily").never
     @user.update!(preferences: (@user.preferences || {}).merge("preview_features_enabled" => false))
 
     with_mcp_env do
@@ -668,7 +666,6 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "tools/call returns error for unknown tool with request id preserved" do
-    Usage.expects(:capture).with("mcp_call_served_daily").never
     with_mcp_env do
       post "/mcp", params: jsonrpc_request("tools/call", { name: "nonexistent_tool", arguments: {} }, id: 99).to_json,
            headers: mcp_headers(@token)
@@ -682,7 +679,6 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "tools/call executes get_balance_sheet" do
-    Usage.expects(:capture).with("mcp_call_served_daily").once
     with_mcp_env do
       post "/mcp", params: jsonrpc_request("tools/call", {
         name: "get_balance_sheet",
@@ -808,7 +804,6 @@ class McpControllerTest < ActionDispatch::IntegrationTest
   end
 
   test "tools/call wraps function errors as isError response" do
-    Usage.expects(:capture).with("mcp_call_served_daily").once
     with_mcp_env do
       # Force a function error by stubbing
       Assistant::Function::GetBalanceSheet.any_instance.stubs(:call).raises(StandardError, "test error")
@@ -837,7 +832,7 @@ class McpControllerTest < ActionDispatch::IntegrationTest
 
   # -- Daily usage --
 
-  test "OAuth-authenticated tools/call records daily usage without tool metadata" do
+  test "OAuth-authenticated tools/call executes the tool" do
     app = Doorkeeper::Application.create!(
       name: "Test MCP Usage Client",
       redirect_uri: "https://claude.ai/callback",
@@ -849,7 +844,6 @@ class McpControllerTest < ActionDispatch::IntegrationTest
       scopes: "read_write",
       expires_in: 1.year
     )
-    Usage.expects(:capture).with("mcp_call_served_daily").once
     Assistant::Function::GetBalanceSheet.any_instance.expects(:call).with({}).returns({ success: true })
 
     post "/mcp", params: jsonrpc_request("tools/call", { name: "get_balance_sheet", arguments: {} }).to_json,
@@ -860,8 +854,8 @@ class McpControllerTest < ActionDispatch::IntegrationTest
     assert_equal true, JSON.parse(result["content"][0]["text"])["success"]
   end
 
-  test "protocol messages and rejected calls do not record daily MCP usage" do
-    Usage.expects(:capture).with("mcp_call_served_daily").never
+  test "protocol messages are served and rejected calls run no tool" do
+    Assistant::Function::GetBalanceSheet.any_instance.expects(:call).never
     call = jsonrpc_request("tools/call", { name: "get_balance_sheet", arguments: {} }).to_json
 
     with_mcp_env do

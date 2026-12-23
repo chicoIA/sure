@@ -24,8 +24,6 @@ vi:
       setup_guide_hint: Làm theo hướng dẫn cài đặt Docker đầy đủ để cấu hình Redis
       refresh_hint: "Sau khi bạn đã cấu hình Redis, hãy làm mới trang này để tiếp tục."
       refresh_page: Làm mới trang
-    changelog:
-      title: Có gì mới
     privacy:
       title: Chính sách bảo mật
       heading: Chính sách bảo mật

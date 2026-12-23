@@ -1,8 +1,6 @@
 ---
 de:
   pages:
-    changelog:
-      title: Was ist neu
     privacy:
       title: Datenschutzrichtlinie
       heading: Datenschutzrichtlinie
@@ -62,15 +60,6 @@ de:
         group_by_label: "Flüsse anzeigen nach"
         group_by_category: "Kategorie"
         group_by_account: "Konto"
-        feedback_prompt: "Vergleiche dieses Diagramm mit dem Original oben und sag uns, ob es außer in der Sortierung anders aussieht."
-        positive: "Sieht richtig aus"
-        negative: "Da stimmt etwas nicht"
-        feedback_title: "Feedback zum Cashflow-Diagramm"
-        feedback_loading: "Feedback-Formular wird geladen …"
-        feedback_unavailable: "Feedback ist gerade nicht möglich. Versuch es später noch einmal."
-        feedback_thanks: "Danke, dass du hilfst, das Diagramm zu verbessern!"
-        feedback_privacy: "Deine Antwort geht an PostHog. Beschreibe das Problem ohne Kontonummern, Salden oder andere private Finanzdaten."
-        feedback_submit: "Feedback senden"
         sort_label: "Flüsse sortieren"
         sort_auto: "Automatisch"
         sort_ascending: "Kleinste zuerst"
@@ -191,6 +180,3 @@ de:
       view_setup_guide: Anleitung öffnen
       why_required_body: 'Sure nutzt Redis für die Sidekiq-Hintergrundjobs: Kontodaten abgleichen, Importe verarbeiten und alles andere, was deine Finanzdaten aktuell hält.'
       why_required_title: Wofür braucht Sure Redis?
-    release_notes_unavailable:
-      body_html: "<p>Die aktuellen Release Notes lassen sich gerade nicht abrufen. Versuch es später noch einmal oder öffne direkt unsere <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>GitHub-Release-Seite</a>.</p>"
-      name: Release Notes nicht verfügbar

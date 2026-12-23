@@ -17,9 +17,6 @@ nb:
       insights: Innsikt
       resize_left_sidebar: Endre størrelse på kontosidepanelet
       resize_right_sidebar: Endre størrelse på assistentpanelet
-      release_highlight:
-        title: Nyheter
-        done: Skjønner
     auth:
       existing_account: Har du allerede en konto?
       no_account: Ny hos %{product_name}?

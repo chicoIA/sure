@@ -24,11 +24,6 @@ es:
       setup_guide_hint: Sigue nuestra guía completa de configuración con Docker para configurar Redis
       refresh_hint: Cuando hayas configurado Redis, actualiza esta página para continuar.
       refresh_page: Actualizar página
-    changelog:
-      title: Novedades
-    release_notes_unavailable:
-      name: Notas de la versión no disponibles
-      body_html: <p>No se han podido obtener las últimas notas de la versión en este momento. Vuelve a intentarlo más tarde o visita directamente nuestra <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>página de versiones en GitHub</a>.</p>
     privacy:
       title: Política de privacidad
       heading: Política de privacidad
@@ -100,15 +95,6 @@ es:
         group_by_label: Mostrar flujos por
         group_by_category: Categoría
         group_by_account: Cuenta
-        feedback_prompt: Compara este gráfico con el original de arriba y avísanos si se ve distinto, aparte del orden.
-        positive: Se ve bien
-        negative: Algo no cuadra
-        feedback_title: Comentarios sobre el gráfico de flujo de caja
-        feedback_loading: Cargando el formulario de comentarios…
-        feedback_unavailable: Los comentarios no están disponibles ahora mismo. Inténtalo de nuevo más tarde.
-        feedback_thanks: "¡Gracias por ayudar a mejorar el gráfico!"
-        feedback_privacy: Tu respuesta se envía a PostHog. Describe el problema sin números de cuenta, saldos ni otros datos financieros privados.
-        feedback_submit: Enviar comentarios
         sort_label: Ordenar flujos
         sort_auto: Automático
         sort_ascending: De menor a mayor

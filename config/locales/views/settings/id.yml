@@ -35,7 +35,6 @@ id:
       tags_label: "Tag"
       transactions_section_title: "Transaksi"
       users_label: "Pengguna"
-      whats_new_label: "Yang baru"
       api_keys_label: "Kunci API"
       appearance_label: "Tampilan"
       bank_sync_label: "Sinkronisasi bank"

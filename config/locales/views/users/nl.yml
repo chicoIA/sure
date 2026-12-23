@@ -23,7 +23,6 @@ nl:
       aria_label: "Accountmenu openen"
       version: "Versie"
       settings: "Instellingen"
-      changelog: "Wijzigingslogboek"
       feedback: "Feedback"
       contact: "Contact"
       log_out: "Uitloggen"

@@ -24,11 +24,6 @@ zh-TW:
       setup_guide_hint: 依照我們完整的 Docker 設定指南來設定 Redis
       refresh_hint: 設定好 Redis 之後，請重新整理這個頁面以繼續。
       refresh_page: 重新整理頁面
-    changelog:
-      title: 更新日誌
-    release_notes_unavailable:
-      name: 無法取得版本資訊
-      body_html: <p>目前無法取得最新的版本資訊。請稍後再回來看看，或直接前往我們的 <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>GitHub releases 頁面</a>。</p>
     privacy:
       title: 隱私權政策
       heading: 隱私權政策

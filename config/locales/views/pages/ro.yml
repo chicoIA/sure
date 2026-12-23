@@ -1,8 +1,6 @@
 ---
 ro:
   pages:
-    changelog:
-      title: Ce e nou
     dashboard:
       cashflow_preview:
         node_labels:

@@ -149,10 +149,7 @@ the graph representation and aggregation without sharing authentication paths.
 
 The web dashboard keeps its original Sankey unchanged and renders the new
 server-calculated chart directly below it only for users with preview features
-enabled. See
-[Preview surveys and event capture](hosting/preview-feedback.md) for deployment
-configuration, survey behavior, and event definitions. Sankey is the first
-implementation of this feedback pattern.
+enabled.
 
 Push registration accepts an optional `device_key`: 32 securely random bytes
 encoded as 64 lowercase hex characters, generated independently per server and

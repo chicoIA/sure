@@ -17,17 +17,7 @@ module Account::Logoable
     # The account sidebar is cached by the accounts' updated_at, which an
     # attachment alone does not change.
     before_save { self.updated_at = Time.current if attachment_changes.key?("logo") }
-
-    # The account form saves more than once in one transaction (attribute
-    # locks last), so the domain change is remembered until the commit.
-    after_save { @institution_domain_saved = true if saved_change_to_institution_domain? }
-    after_commit :fetch_logo_for_new_domain
-    after_rollback { @institution_domain_saved = false }
   end
-
-  # Set when the same save also picks an icon in the form, so an automatic
-  # fetch for the new domain cannot overwrite it.
-  attr_accessor :logo_chosen
 
   def logo_url
     if logo_brandfetch? && brandfetch_logo_url
@@ -92,30 +82,8 @@ module Account::Logoable
     logo.blob.metadata["logo_source"] if logo.attached?
   end
 
-  # The Account::LogoFetcher key of the stored logo, e.g. "appstore:123".
-  def logo_key
-    logo.blob.metadata["logo_key"] || logo_source if logo.attached?
-  end
-
-  # Whether the stored logo is the icon with `key` for the current domain,
-  # and, given its `body`, still the same image. Favicon keys name only the
-  # service, so the domain it was fetched for has to match too; icons stored
-  # before that was recorded carry it in their filename ("tbank.ru.png").
-  def stored_logo?(key, body: nil)
-    return false unless logo.attached? && logo_key == key
-    return false if body && logo.blob.checksum != Digest::MD5.base64digest(body)
-
-    (logo.blob.metadata["logo_domain"] || logo.filename.base) == institution_domain
-  end
-
-  def logo_auto?
-    logo.attached? && logo.blob.metadata["logo_auto"] == true
-  end
-
-  # Applies the icon chosen in the account form: an Account::LogoFetcher key,
-  # "brandfetch" or "stored" to switch what is shown without deleting the
-  # stored logo, or "remove", which goes back to the automatic icon (the
-  # fallback, and the nightly fetch). Returns false when the choice could not apply.
+  # Applies the choice made in the account form: "brandfetch" or "stored" to switch what is shown without deleting the
+  # stored logo, or "remove", which goes back to the fallback icon. Returns false when the choice could not apply.
   def choose_logo(choice)
     case choice
     when "brandfetch" then brandfetch_logo_url.present? && update!(logo_selection: :brandfetch)
@@ -123,13 +91,8 @@ module Account::Logoable
     when "remove"
       logo.purge if logo.attached?
       update!(logo_selection: :automatic, updated_at: Time.current)
-    else Account::LogoFetcher.new(self).fetch(source: choice)
+    else false
     end
-  end
-
-  # Sure only picks logos nobody chose: an empty slot or its own earlier pick.
-  def logo_auto_fetchable?
-    institution_domain.present? && logo_automatic? && (!logo.attached? || logo_auto?)
   end
 
   private
@@ -141,20 +104,6 @@ module Account::Logoable
 
       if logo.blob.byte_size > LOGO_MAX_SIZE
         errors.add(:logo, :too_large, max_size: LOGO_MAX_SIZE / 1.megabyte)
-      end
-    end
-
-    def fetch_logo_for_new_domain
-      domain_saved, @institution_domain_saved = @institution_domain_saved, false
-      return unless domain_saved && !logo_chosen
-
-      # A cleared override may fall back to the provider's domain.
-      if institution_domain.present?
-        AccountLogoFetchJob.perform_paced(self)
-      elsif logo_auto?
-        # The automatic icon belonged to the institution that was removed.
-        logo.purge_later
-        touch
       end
     end
 end

@@ -53,25 +53,9 @@ fr:
       uploaded: Téléversée par vous
       yandex: Depuis Yandex
     logo_field:
-      current: actuel
-      domain_needed: Saisissez le domaine de l'établissement, par exemple tbank.ru, pour choisir une icône.
-      empty: Aucune icône trouvée pour ce domaine. Téléversez la vôtre ci-dessous.
-      pick: Choisir l'icône
       pending: Appliquée à l'enregistrement
       remove: Supprimer
       removal: Supprimée à l'enregistrement ; l'icône automatique revient
-      searching: Recherche…
-    logo_options:
-      size: "%{size} px"
-      sources:
-        appstore: App Store
-        brandfetch: Brandfetch
-        duckduckgo: DuckDuckGo
-        google: Google
-        googleplay: Google Play
-        rustore: RuStore
-        yandex: Yandex
-      stored: Icône enregistrée
     destroy:
       cannot_delete_linked: Impossible de supprimer un compte lié. Veuillez d'abord le délier.
       failed: La suppression de la ressource a échoué. Veuillez réessayer plus tard.
@@ -93,9 +77,7 @@ fr:
       exclude_from_reports: Exclure de tous les rapports
       institution_domain_hint: Sert à trouver l'icône de l'établissement.
       institution_domain_label: Domaine de l'institution
-      institution_domain_missing_logo_key_hint: Sert à trouver l'icône de l'établissement. Les logos Brandfetch ne sont pas disponibles, car aucun ID client Brandfetch n'est configuré.
       institution_domain_placeholder: ex., banquepopulaire.fr
-      institution_domain_settings_link: En ajouter un dans les paramètres d'auto-hébergement
       institution_name_label: Nom de l'institution
       institution_name_placeholder: ex., Banque Populaire
       logo_hint: Ou téléversez votre propre image PNG, JPEG, GIF, WebP ou ICO, jusqu'à 1 Mo. Elle remplace le logo Brandfetch.

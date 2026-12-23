@@ -23,7 +23,6 @@ it:
       aria_label: Apri menu account
       version: Versione
       settings: Impostazioni
-      changelog: Registro modifiche
       feedback: Feedback
       contact: Contatto
       log_out: Disconnetti

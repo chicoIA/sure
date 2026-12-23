@@ -35,6 +35,9 @@ class ApiKey < ApplicationRecord
   # Class methods
   def self.find_by_value(plain_key)
     return nil unless plain_key
+    # The demo monitoring key is in the public source, hidden from Settings and
+    # cannot be revoked there, so it never authenticates in this fork.
+    return nil if plain_key == DEMO_MONITORING_KEY
 
     # Find by encrypted display_key (deterministic encryption allows querying)
     find_by(display_key: plain_key)&.tap do |api_key|

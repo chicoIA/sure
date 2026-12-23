@@ -1,8 +1,6 @@
 ---
 tr:
   pages:
-    changelog:
-      title: Yenilikler
     dashboard:
       cashflow_preview:
         node_labels:
@@ -12,15 +10,6 @@ tr:
         title: Yeni Sankey grafiği
         preview: Önizleme
         preview_tooltip: Bu grafik, mobil Swift istemcisiyle ortak kullanılan yeni bir API'ye dayandığı için yukarıdaki görselleştirmenin yerini alacak.
-        feedback_prompt: Bu grafiği yukarıdaki orijinaliyle karşılaştırın ve sıralama dışında farklı görünüyorsa bize bildirin.
-        positive: Doğru görünüyor
-        negative: Bir şeyler yanlış görünüyor
-        feedback_title: Nakit akışı grafiği geri bildirimi
-        feedback_loading: Geri bildirim formu yükleniyor…
-        feedback_unavailable: Geri bildirim şu anda kullanılamıyor. Lütfen daha sonra tekrar deneyin.
-        feedback_thanks: Grafiği geliştirmemize yardımcı olduğunuz için teşekkürler!
-        feedback_privacy: Yanıtınız PostHog'a gönderilir. Sorunu hesap numaraları, bakiyeler veya diğer özel finansal bilgiler olmadan açıklayın.
-        feedback_submit: Geri bildirim gönder
       balance_sheet:
         add_accounts: Tam bir döküm görmek için %{name} hesaplarınızı ekleyin
         add_asset_accounts: Tam bir döküm görmek için varlık hesaplarınızı ekleyin
@@ -152,12 +141,6 @@ tr:
         ve finansal verilerinizi güncel tutan diğer arka plan işlemleri gibi görevler
         için Sidekiq arka plan işlerini çalıştırmak amacıyla Redis kullanır.
       why_required_title: Redis neden gereklidir?
-    release_notes_unavailable:
-      body_html: "<p>Şu anda en son sürüm notları alınamıyor. Lütfen daha sonra tekrar
-        kontrol edin veya doğrudan <a href='https://github.com/we-promise/sure/releases'
-        target='_blank' rel='noopener noreferrer'>GitHub sürümler sayfamızı</a> ziyaret
-        edin.</p>"
-      name: Sürüm notları kullanılamıyor
     terms:
       heading: Kullanım Şartları
       placeholder: Kullanım şartları içeriği burada görüntülenecek.

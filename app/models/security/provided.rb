@@ -3,26 +3,12 @@ module Security::Provided
 
   SecurityInfoMissingError = Class.new(StandardError)
 
-  # Needs no API key, so it can stand in for an enabled provider that can't be built
-  KEYLESS_FALLBACK_PROVIDER = "yahoo_finance"
-
   class_methods do
-    # Returns all enabled and configured securities providers. When the first
-    # enabled provider can't be built (e.g. no API key), the keyless Yahoo
-    # Finance provider takes its place, unless that is already enabled. Only
-    # the first position is substituted, so the substitute is always the
-    # default for securities without an assigned provider.
+    # Returns all enabled and configured securities providers. One that can't be
+    # built (e.g. no API key) is left out: this fork never asks another service
+    # in its place, so no ticker goes to a provider nobody chose.
     def providers
-      names = Setting.enabled_securities_providers
-      substitute = !names.include?(KEYLESS_FALLBACK_PROVIDER)
-
-      names.each_with_index.filter_map do |name, index|
-        provider = build_provider(name)
-        next provider if provider || !substitute || index.positive?
-
-        log_keyless_substitution(name)
-        build_provider(KEYLESS_FALLBACK_PROVIDER)
-      end
+      Setting.enabled_securities_providers.filter_map { |name| build_provider(name) }
     end
 
     # Backward compat: first enabled provider
@@ -96,16 +82,9 @@ module Security::Provided
         end
 
         provider_key = provider_key_for(active_providers[idx])
-        # The keyless substitute's key is never stored, so a security found
-        # through it follows providers.first and moves to the configured
-        # provider once that can be built. Its ticker is stored without Yahoo's
-        # exchange suffix (SAP.DE becomes SAP on XETR), so that provider gets
-        # the symbol it expects; Yahoo re-adds the suffix from the MIC.
-        keyless_substitute = provider_key == KEYLESS_FALLBACK_PROVIDER && !Setting.enabled_securities_providers.include?(KEYLESS_FALLBACK_PROVIDER)
-        provider_key = nil if keyless_substitute
 
         provider_results.each do |ps|
-          ticker = keyless_substitute ? strip_yahoo_suffix(ps[:symbol], ps[:exchange_operating_mic]) : ps[:symbol]
+          ticker = ps[:symbol]
 
           # Dedup key includes provider so the same ticker on the same exchange can
           # appear once per provider — the user picks which provider's price feed
@@ -140,18 +119,6 @@ module Security::Provided
         Provider::Registry.for_concept(:securities).get_provider(name.to_sym)
       rescue Provider::Registry::Error
         nil
-      end
-
-      def strip_yahoo_suffix(symbol, exchange_operating_mic)
-        suffix = Provider::YahooFinance::EXCHANGE_CONFIG.dig(exchange_operating_mic, :yahoo_suffix)
-        suffix && symbol.end_with?(suffix) ? symbol.delete_suffix(suffix) : symbol
-      end
-
-      def log_keyless_substitution(name)
-        @logged_keyless_substitutions ||= Concurrent::Set.new
-        return unless @logged_keyless_substitutions.add?(name)
-
-        Rails.logger.info("Securities provider #{name} can't be built; using #{KEYLESS_FALLBACK_PROVIDER} in its place")
       end
 
       def provider_key_for(provider_instance)

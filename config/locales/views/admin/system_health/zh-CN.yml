@@ -116,38 +116,12 @@ zh-CN:
           disabled: 在此进程中已禁用
           not_checked: 未验证
         notes:
-          environment_disabled: "已加载的集成在当前 Rails 环境中已禁用。"
-          explicitly_disabled: "SKYLIGHT_ENABLED 显式禁用了性能监控。"
           self_hosted_checkout_disabled: "自托管模式下已禁用订阅结账与账单门户。仍可配置 Stripe Webhook；此处无需填写结账价格 ID。"
-          browser_analytics_disabled: "此环境已禁用浏览器端分析。这不会禁用单独配置的服务端客户端。"
-          shared_feedback_configured: "自托管反馈使用单独的内置项目，并由其配置启用，不需要运维人员的 POSTHOG_KEY。不会检查浏览器退出设置和 SDK 可用性。"
-          shared_feedback_disabled: "独立的自托管反馈项目已被其反馈或环境设置禁用。这不会禁用运维人员自有的分析服务。"
-          production_only: "根据应用当前配置，此集成仅在生产环境中使用。"
         services:
-          langfuse:
-            title: Langfuse
-            description: "可选的 AI 链路追踪与评估上报。此检查不会发送任何追踪或评估请求。"
-            guidance: "请同时设置 LANGFUSE_PUBLIC_KEY 和 LANGFUSE_SECRET_KEY。LANGFUSE_HOST 为可选项。更改这些设置后请重启受影响的服务。"
-          sentry:
-            title: Sentry
-            description: "可选的错误和性能上报。当前初始化器仅在生产环境中启用上报。"
-            guidance: "设置 SENTRY_DSN 并重启受影响的服务。此项仅检查已加载的 SDK 配置，不会捕获错误或发送事件。"
-          skylight:
-            title: Skylight
-            description: "可选的应用性能监控。存在配置并不代表代理正在运行或上报。"
-            guidance: "设置 SKYLIGHT_AUTHENTICATION，并确保在目标 Rails 环境中加载了 Skylight。SKYLIGHT_ENABLED=false 会禁用监控；仅设置该标志不会加载 gem。更改后请重启。"
           stripe:
             title: Stripe
             description: "可选的订阅计费和支付 Webhook。此检查不会创建 Stripe 客户端、验证凭据或发起支付请求。"
             guidance: "请同时设置 STRIPE_SECRET_KEY 和 STRIPE_WEBHOOK_SECRET。托管订阅结账还需要设置 STRIPE_MONTHLY_PRICE_ID 和 STRIPE_ANNUAL_PRICE_ID。"
-          posthog:
-            title: PostHog
-            description: "可选的运维人员自有分析服务，使用启动时加载的配置。已配置并不代表用户已同意分析。"
-            guidance: "设置 POSTHOG_KEY 和非空的 POSTHOG_HOST，或不设置主机以使用默认值。浏览器端分析需要生产环境或在开发环境中设置 POSTHOG_DEVELOPMENT_ENABLED。POSTHOG_FEEDBACK_ENABLED 控制独立的自托管反馈，而非运维分析。"
-          logtail:
-            title: Logtail
-            description: "可选的生产环境日志转发。未配置时，应用将继续向标准输出写入日志。"
-            guidance: "请同时设置 LOGTAIL_API_KEY 和 LOGTAIL_INGESTING_HOST，并重启受影响的服务。此检查不会输出测试日志。"
       configuration:
         description: "当前 Web 进程可见的配置。这些检查不会发送邮件、联系提供商或上传/下载文件。“已配置”仅表示存在配置项，不代表已验证投递、提供商访问或存储访问正常。"
         statuses:

@@ -17,9 +17,6 @@ de:
       insights: Insights
       resize_left_sidebar: Breite der Kontenleiste ändern
       resize_right_sidebar: Breite der Assistenzleiste ändern
-      release_highlight:
-        title: "Neuigkeiten"
-        done: "Verstanden"
     auth:
       existing_account: Du hast bereits ein Konto?
       no_account: Neu bei %{product_name}?

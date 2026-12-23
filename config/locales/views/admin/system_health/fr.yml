@@ -324,34 +324,8 @@ fr:
         description: 'Intégrations optionnelles côté opérateur. Les services non configurés sont donnés à titre informatif. Ces vérifications n''inspectent que les paramètres : elles ne testent pas la connectivité, n''envoient pas d''événements de test et ne modifient pas le consentement aux statistiques. Dépliez un service pour voir les détails de configuration.'
         missing_settings: 'Paramètres manquants : %{settings}'
         notes:
-          browser_analytics_disabled: Les statistiques côté navigateur sont désactivées pour cet environnement. Cela ne désactive pas le client serveur, configuré séparément.
-          environment_disabled: L'intégration chargée est désactivée pour cet environnement Rails.
-          explicitly_disabled: SKYLIGHT_ENABLED désactive explicitement l'instrumentation.
-          production_only: Avec la configuration actuelle de l'application, cette intégration n'est utilisée qu'en production.
           self_hosted_checkout_disabled: Le paiement des abonnements et le portail de facturation sont désactivés en mode auto-hébergé. Les webhooks Stripe peuvent toujours être configurés ; les identifiants de prix de paiement ne sont pas requis ici.
-          shared_feedback_configured: Les retours en auto-hébergement passent par un projet intégré distinct, activé par sa propre configuration. Ils ne nécessitent pas de POSTHOG_KEY côté opérateur. Le refus côté navigateur et la disponibilité du SDK ne sont pas vérifiés.
-          shared_feedback_disabled: Le projet distinct de retours en auto-hébergement est désactivé par son paramètre de retours ou d'environnement. Cela ne désactive pas les statistiques propres à l'opérateur.
         services:
-          langfuse:
-            description: Traçage IA et rapports d'évaluation optionnels. Cette vérification n'envoie aucune trace ni requête d'évaluation.
-            guidance: Définissez LANGFUSE_PUBLIC_KEY et LANGFUSE_SECRET_KEY ensemble. LANGFUSE_HOST est optionnel. Redémarrez les services concernés après avoir modifié ces paramètres.
-            title: Langfuse
-          logtail:
-            description: Transfert optionnel des journaux de production. Lorsqu'il n'est pas configuré, l'application continue d'écrire ses journaux sur la sortie standard.
-            guidance: Définissez LOGTAIL_API_KEY et LOGTAIL_INGESTING_HOST ensemble, puis redémarrez les services concernés. Cette vérification n'émet aucun journal de test.
-            title: Logtail
-          posthog:
-            description: Statistiques optionnelles propres à l'opérateur, selon la configuration chargée au démarrage. Configuré ne signifie pas qu'un utilisateur a consenti aux statistiques.
-            guidance: Définissez POSTHOG_KEY et un POSTHOG_HOST non vide, ou laissez l'hôte non défini pour utiliser la valeur par défaut. Les statistiques côté navigateur nécessitent la production, ou POSTHOG_DEVELOPMENT_ENABLED en développement. POSTHOG_FEEDBACK_ENABLED contrôle les retours distincts en auto-hébergement, pas les statistiques de l'opérateur.
-            title: PostHog
-          sentry:
-            description: Remontée optionnelle des erreurs et des performances. L'initialiseur actuel n'active la remontée qu'en production.
-            guidance: Définissez SENTRY_DSN et redémarrez les services concernés. Cette vérification contrôle la configuration du SDK chargé sans capturer d'erreur ni envoyer d'événement.
-            title: Sentry
-          skylight:
-            description: Instrumentation optionnelle des performances de l'application. La présence d'une configuration ne confirme pas que l'agent fonctionne ou envoie des données.
-            guidance: Définissez SKYLIGHT_AUTHENTICATION et assurez-vous que Skylight est chargé dans l'environnement Rails prévu. SKYLIGHT_ENABLED=false désactive l'instrumentation ; ce drapeau seul ne charge pas la gem. Redémarrez après toute modification.
-            title: Skylight
           stripe:
             description: Facturation des abonnements et webhooks de paiement optionnels. Cette vérification ne crée pas de client Stripe, ne valide pas les identifiants et n'effectue aucune requête de paiement.
             guidance: Définissez STRIPE_SECRET_KEY et STRIPE_WEBHOOK_SECRET ensemble. Le paiement des abonnements gérés nécessite aussi STRIPE_MONTHLY_PRICE_ID et STRIPE_ANNUAL_PRICE_ID.

@@ -1,5 +1,7 @@
 # Account, Merchant and Security Logos
 
+> This fork removed the icon search and blocks Brandfetch in the browser: upload the icon instead. See [FORK.md](../../FORK.md).
+
 Sure supports custom account icons and integrates with the [Brandfetch Logo Link](https://brandfetch.com/developers/logo-api) service to provide logos for accounts, merchants and securities.
 Logos are currently matched in the following ways:
 

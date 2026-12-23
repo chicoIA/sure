@@ -1,23 +1,14 @@
 require "test_helper"
 
-class LogtailTest < ActiveSupport::TestCase
-  test "HTTP events are not installed in the application middleware stack" do
-    refute_includes Rails.application.middleware.map(&:klass), Logtail::Integrations::Rack::HTTPEvents
-  end
-
+class RequestLoggingTest < ActiveSupport::TestCase
   test "standard logging keeps request credentials out of logs" do
     assert_safe_request_logging(ActiveSupport::Logger)
-  end
-
-  test "structured Logtail logging keeps request credentials out of logs" do
-    assert_safe_request_logging(Logtail::Logger)
   end
 
   private
     def assert_safe_request_logging(logger_class)
       output = StringIO.new
       logger = logger_class.new(output)
-      logger.formatter = Logtail::Logger::JSONFormatter.new if logger_class == Logtail::Logger
       logger.level = Logger::INFO
       logger = ActiveSupport::TaggedLogging.new(logger)
       Rails.stubs(:logger).returns(logger)
@@ -34,12 +25,11 @@ class LogtailTest < ActiveSupport::TestCase
         Rails.logger.info "Request endpoint reached"
         [ 200, { "content-type" => "text/plain", "set-cookie" => response_cookie }, [ "OK" ] ]
       end
-      # Exercise the logging middleware installed at boot, including any
-      # accidentally reinstalled HTTPEvents. Do not rebuild unrelated middleware
+      # Exercise the logging middleware installed at boot. Do not rebuild unrelated middleware
       # such as Rack::Attack, which keeps its endpoint in shared class state.
       stack = ActionDispatch::MiddlewareStack.new
       Rails.application.middleware.each do |middleware|
-        if middleware.klass == Rails::Rack::Logger || middleware.klass.name.start_with?("Logtail::")
+        if middleware.klass == Rails::Rack::Logger
           stack.use(middleware.klass, *middleware.args, &middleware.block)
         end
       end

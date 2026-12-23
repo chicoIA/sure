@@ -24,11 +24,6 @@ id:
       setup_guide_hint: Ikuti panduan penyiapan Docker lengkap kami untuk mengonfigurasi Redis
       refresh_hint: "Setelah Anda mengonfigurasi Redis, muat ulang halaman ini untuk melanjutkan."
       refresh_page: Muat Ulang Halaman
-    changelog:
-      title: Yang baru
-    release_notes_unavailable:
-      name: Catatan rilis tidak tersedia
-      body_html: "<p>Tidak dapat mengambil catatan rilis terbaru saat ini. Silakan periksa kembali nanti atau kunjungi <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>halaman rilis GitHub</a> kami secara langsung.</p>"
     privacy:
       title: Kebijakan Privasi
       heading: Kebijakan Privasi
@@ -100,15 +95,6 @@ id:
         group_by_label: "Tampilkan arus berdasarkan"
         group_by_category: "Kategori"
         group_by_account: "Rekening"
-        feedback_prompt: "Bandingkan grafik ini dengan grafik asli di atas dan beri tahu kami jika terlihat berbeda selain dari pengurutannya."
-        positive: "Terlihat benar"
-        negative: "Ada yang tidak sesuai"
-        feedback_title: "Umpan balik grafik arus kas"
-        feedback_loading: "Memuat formulir umpan balik…"
-        feedback_unavailable: "Umpan balik tidak tersedia saat ini. Silakan coba lagi nanti."
-        feedback_thanks: "Terima kasih telah membantu meningkatkan grafik ini!"
-        feedback_privacy: "Tanggapan Anda dikirim ke PostHog. Jelaskan masalahnya tanpa menyertakan nomor rekening, saldo, atau detail keuangan pribadi lainnya."
-        feedback_submit: "Kirim umpan balik"
         sort_label: "Urutkan arus"
         sort_auto: "Otomatis"
         sort_ascending: "Terkecil lebih dulu"

@@ -38,7 +38,6 @@ ca:
       tags_label: Etiquetes
       transactions_section_title: Transaccions
       users_label: Usuaris
-      whats_new_label: Novetats
     settings_nav_link_large:
       next: Següent
       previous: Enrere

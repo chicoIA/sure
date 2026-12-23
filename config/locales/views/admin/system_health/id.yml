@@ -116,38 +116,12 @@ id:
           disabled: Dinonaktifkan pada proses ini
           not_checked: Belum diverifikasi
         notes:
-          environment_disabled: "Integrasi yang dimuat dinonaktifkan untuk lingkungan Rails ini."
-          explicitly_disabled: "SKYLIGHT_ENABLED secara eksplisit menonaktifkan instrumentasi."
           self_hosted_checkout_disabled: "Checkout langganan dan portal penagihan dinonaktifkan dalam mode self-hosted. Webhook Stripe tetap dapat dikonfigurasi; ID harga checkout tidak diperlukan di sini."
-          browser_analytics_disabled: "Analitik browser dinonaktifkan untuk lingkungan ini. Ini tidak menonaktifkan klien server yang dikonfigurasi terpisah."
-          shared_feedback_configured: "Umpan balik self-hosted memiliki proyek bawaan terpisah dan diaktifkan oleh konfigurasinya. Ini tidak memerlukan POSTHOG_KEY operator. Pilihan keluar browser dan ketersediaan SDK tidak diperiksa."
-          shared_feedback_disabled: "Proyek umpan balik self-hosted terpisah dinonaktifkan oleh pengaturan umpan balik atau lingkungannya. Ini tidak menonaktifkan analitik milik operator."
-          production_only: "Integrasi ini hanya digunakan di produksi menurut konfigurasi aplikasi saat ini."
         services:
-          langfuse:
-            title: Langfuse
-            description: "Pelacakan AI dan pelaporan evaluasi opsional. Tidak ada trace atau permintaan evaluasi yang dikirim oleh pemeriksaan ini."
-            guidance: "Atur LANGFUSE_PUBLIC_KEY dan LANGFUSE_SECRET_KEY bersama-sama. LANGFUSE_HOST bersifat opsional. Mulai ulang layanan terkait setelah mengubah pengaturan ini."
-          sentry:
-            title: Sentry
-            description: "Pelaporan kesalahan dan kinerja opsional. Initializer saat ini mengaktifkan pelaporan hanya di produksi."
-            guidance: "Atur SENTRY_DSN dan mulai ulang layanan terkait. Ini memeriksa konfigurasi SDK yang dimuat tanpa menangkap kesalahan atau mengirim event."
-          skylight:
-            title: Skylight
-            description: "Instrumentasi kinerja aplikasi opsional. Keberadaan konfigurasi tidak memastikan agen sedang berjalan atau melapor."
-            guidance: "Atur SKYLIGHT_AUTHENTICATION dan pastikan Skylight dimuat di lingkungan Rails yang dituju. SKYLIGHT_ENABLED=false menonaktifkan instrumentasi; flag saja tidak memuat gem. Mulai ulang setelah perubahan."
           stripe:
             title: Stripe
             description: "Penagihan langganan dan webhook pembayaran opsional. Pemeriksaan ini tidak membuat klien Stripe, memvalidasi kredensial, atau mengirim permintaan pembayaran."
             guidance: "Atur STRIPE_SECRET_KEY dan STRIPE_WEBHOOK_SECRET bersama-sama. Checkout langganan terkelola juga memerlukan STRIPE_MONTHLY_PRICE_ID dan STRIPE_ANNUAL_PRICE_ID."
-          posthog:
-            title: PostHog
-            description: "Analitik milik operator opsional, menggunakan konfigurasi yang dimuat saat boot. Terkonfigurasi tidak berarti pengguna telah menyetujui analitik."
-            guidance: "Atur POSTHOG_KEY dan POSTHOG_HOST yang tidak kosong, atau biarkan host tidak diatur untuk menggunakan bawaan. Analitik browser memerlukan produksi atau POSTHOG_DEVELOPMENT_ENABLED di pengembangan. POSTHOG_FEEDBACK_ENABLED mengatur umpan balik self-hosted terpisah, bukan analitik operator."
-          logtail:
-            title: Logtail
-            description: "Penerusan log produksi opsional. Saat belum dikonfigurasi, aplikasi tetap mencatat ke output standar."
-            guidance: "Atur LOGTAIL_API_KEY dan LOGTAIL_INGESTING_HOST bersama-sama lalu mulai ulang layanan terkait. Tidak ada log uji coba yang dikirim oleh pemeriksaan ini."
       configuration:
         description: "Konfigurasi yang terlihat oleh proses web ini. Pemeriksaan ini tidak mengirim email, menghubungi penyedia, atau mengunggah maupun mengunduh file. Terkonfigurasi berarti pengaturan tersedia, bukan berarti pengiriman, akses penyedia, atau akses penyimpanan telah diverifikasi."
         statuses:

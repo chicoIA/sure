@@ -331,38 +331,12 @@ nb:
           disabled: "Deaktivert i denne prosessen"
           not_checked: "Ikke bekreftet"
         notes:
-          environment_disabled: "Den innlastede integrasjonen er deaktivert for dette Rails-miljøet."
-          explicitly_disabled: "SKYLIGHT_ENABLED deaktiverer instrumenteringen eksplisitt."
           self_hosted_checkout_disabled: "Betaling av abonnement og faktureringsportalen er deaktivert i selvhostet modus. Stripe-webhooks kan fortsatt konfigureres; pris-ID-er for betaling trengs ikke her."
-          browser_analytics_disabled: "Nettleseranalyse er deaktivert for dette miljøet. Dette deaktiverer ikke serverklienten, som konfigureres separat."
-          shared_feedback_configured: "Tilbakemeldinger i selvhostet modus har et eget, medfølgende prosjekt og aktiveres av sin egen konfigurasjon. Det krever ikke en POSTHOG_KEY fra operatøren. Reservasjon i nettleseren og tilgjengeligheten til SDK-et sjekkes ikke."
-          shared_feedback_disabled: "Det separate prosjektet for tilbakemeldinger i selvhostet modus er deaktivert av innstillingen for tilbakemeldinger eller av miljøinnstillingen. Dette deaktiverer ikke analyse som eies av operatøren."
-          production_only: "Med applikasjonens nåværende konfigurasjon brukes denne integrasjonen bare i produksjon."
         services:
-          langfuse:
-            title: "Langfuse"
-            description: "Valgfri AI-sporing og evalueringsrapportering. Denne sjekken sender ingen sporinger eller evalueringsforespørsler."
-            guidance: "Sett LANGFUSE_PUBLIC_KEY og LANGFUSE_SECRET_KEY sammen. LANGFUSE_HOST er valgfri. Start de berørte tjenestene på nytt etter at du har endret disse innstillingene."
-          sentry:
-            title: "Sentry"
-            description: "Valgfri rapportering av feil og ytelse. Den nåværende initialiseringen aktiverer rapportering bare i produksjon."
-            guidance: "Sett SENTRY_DSN og start de berørte tjenestene på nytt. Dette sjekker den innlastede SDK-konfigurasjonen uten å fange opp en feil eller sende en hendelse."
-          skylight:
-            title: "Skylight"
-            description: "Valgfri ytelsesinstrumentering av applikasjonen. At konfigurasjonen finnes, bekrefter ikke at agenten kjører eller rapporterer."
-            guidance: "Sett SKYLIGHT_AUTHENTICATION og sørg for at Skylight lastes inn i riktig Rails-miljø. SKYLIGHT_ENABLED=false deaktiverer instrumenteringen; flagget alene laster ikke inn gemmen. Start på nytt etter endringer."
           stripe:
             title: "Stripe"
             description: "Valgfri abonnementsfakturering og betalings-webhooks. Denne sjekken oppretter ingen Stripe-klient, validerer ikke legitimasjon og gjør ingen betalingsforespørsler."
             guidance: "Sett STRIPE_SECRET_KEY og STRIPE_WEBHOOK_SECRET sammen. Betaling av abonnement i administrert modus krever også STRIPE_MONTHLY_PRICE_ID og STRIPE_ANNUAL_PRICE_ID."
-          posthog:
-            title: "PostHog"
-            description: "Valgfri analyse som eies av operatøren, med konfigurasjonen som ble lastet inn ved oppstart. Konfigurert betyr ikke at en bruker har samtykket til analyse."
-            guidance: "Sett POSTHOG_KEY og en POSTHOG_HOST som ikke er tom, eller la verten være usatt for å bruke standardverdien. Nettleseranalyse krever produksjon, eller POSTHOG_DEVELOPMENT_ENABLED i utvikling. POSTHOG_FEEDBACK_ENABLED styrer de separate tilbakemeldingene i selvhostet modus, ikke analysen til operatøren."
-          logtail:
-            title: "Logtail"
-            description: "Valgfri videresending av produksjonslogger. Når den ikke er konfigurert, fortsetter applikasjonen å logge til standard utdata."
-            guidance: "Sett LOGTAIL_API_KEY og LOGTAIL_INGESTING_HOST sammen, og start de berørte tjenestene på nytt. Denne sjekken sender ingen testlogg."
       configuration:
         description: "Konfigurasjon som er synlig for denne webprosessen. Disse sjekkene sender ikke e-post, kontakter ikke leverandører og laster ikke opp eller ned filer. Konfigurert betyr at innstillingene finnes, ikke at levering, leverandørtilgang eller lagringstilgang er bekreftet."
         statuses:

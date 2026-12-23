@@ -24,11 +24,6 @@ en:
       setup_guide_hint: Follow our complete Docker setup guide to configure Redis
       refresh_hint: "Once you've configured Redis, refresh this page to continue."
       refresh_page: Refresh Page
-    changelog:
-      title: What's new
-    release_notes_unavailable:
-      name: Release notes unavailable
-      body_html: "<p>Unable to fetch the latest release notes at this time. Please check back later or visit our <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>GitHub releases page</a> directly.</p>"
     privacy:
       title: Privacy Policy
       heading: Privacy Policy
@@ -100,15 +95,6 @@ en:
         group_by_label: "Show flows by"
         group_by_category: "Category"
         group_by_account: "Account"
-        feedback_prompt: "Compare this chart with the original above and let us know if it looks different other than sorting."
-        positive: "Looks right"
-        negative: "Something looks wrong"
-        feedback_title: "Cash flow chart feedback"
-        feedback_loading: "Loading feedback form…"
-        feedback_unavailable: "Feedback isn't available right now. Please try again later."
-        feedback_thanks: "Thanks for helping improve the chart!"
-        feedback_privacy: "Your response is sent to PostHog. Describe the issue without account numbers, balances, or other private financial details."
-        feedback_submit: "Send feedback"
         sort_label: "Sort flows"
         sort_auto: "Auto"
         sort_ascending: "Smallest first"

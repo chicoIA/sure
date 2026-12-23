@@ -39,25 +39,9 @@ zh-CN:
       uploaded: 由您上传
       yandex: 来自 Yandex
     logo_field:
-      current: 当前
-      domain_needed: 输入金融机构域名（例如 tbank.ru）以选择图标。
-      empty: 未找到此域名的图标。您可在下方上传自定义图标。
-      pick: 选择图标
       pending: 保存后生效
       remove: 移除
       removal: 保存后移除；将恢复自动图标
-      searching: 正在搜索…
-    logo_options:
-      size: "%{size} 像素"
-      sources:
-        appstore: App Store
-        brandfetch: Brandfetch
-        duckduckgo: DuckDuckGo
-        google: Google
-        googleplay: Google Play
-        rustore: RuStore
-        yandex: Yandex
-      stored: 已保存的图标
     set_default:
       depository_only: 只有现金和信用卡账户才能设为默认。
     destroy:
@@ -79,8 +63,6 @@ zh-CN:
       institution_domain_label: 金融机构域名
       institution_domain_placeholder: 例如：chase.com
       institution_domain_hint: 用于查找金融机构的图标。
-      institution_domain_missing_logo_key_hint: 用于查找金融机构的图标。由于未配置 Brandfetch 客户端 ID，Brandfetch 图标不可用。
-      institution_domain_settings_link: 在自托管设置中添加
       logo_label: 图标
       logo_hint: 或上传您自己的 PNG、JPEG、GIF、WebP 或 ICO 格式图片（最大 1 MB），将替换 Brandfetch 图标。
       notes_label: 备注

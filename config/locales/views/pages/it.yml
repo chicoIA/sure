@@ -24,11 +24,6 @@ it:
       setup_guide_hint: Segui la nostra guida Docker completa per configurare Redis
       refresh_hint: "Una volta configurato Redis, aggiorna questa pagina per continuare."
       refresh_page: Aggiorna pagina
-    changelog:
-      title: Novità
-    release_notes_unavailable:
-      name: Note di rilascio non disponibili
-      body_html: "<p>Impossibile recuperare le ultime note di rilascio al momento. Riprova più tardi o visita direttamente la nostra <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>pagina rilasci su GitHub</a>.</p>"
     privacy:
       title: Informativa sulla privacy
       heading: Informativa sulla privacy

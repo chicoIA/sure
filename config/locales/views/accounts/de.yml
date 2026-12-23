@@ -49,8 +49,6 @@ de:
       enable_category_matcher_label: Kategoriezuordnung aktivieren
       exclude_from_reports: Aus allen Berichten ausschließen
       institution_domain_hint: "Wird verwendet, um das Symbol der Institution zu finden."
-      institution_domain_missing_logo_key_hint: "Wird verwendet, um das Symbol der Institution zu finden. Brandfetch-Logos sind nicht verfügbar, weil keine Brandfetch-Client-ID eingerichtet ist."
-      institution_domain_settings_link: "In den Self-Hosting-Einstellungen hinzufügen"
       logo_label: "Symbol"
       logo_hint: "Oder lade ein eigenes Bild hoch (PNG, JPEG, GIF, WebP oder ICO, bis 1 MB). Es ersetzt das Brandfetch-Logo."
       cost_basis_method_label: "Methode für den Einstandspreis"
@@ -260,26 +258,9 @@ de:
       uploaded: "Von dir hochgeladen"
       yandex: "Von Yandex"
     logo_field:
-      current: "aktuell"
-      domain_needed: "Gib die Domain der Institution ein, etwa tbank.ru, um ein Symbol auszuwählen."
-      empty: "Für diese Domain wurden keine Symbole gefunden. Lade unten dein eigenes hoch."
-      pick: "Symbol auswählen"
       pending: "Wird beim Speichern übernommen"
       remove: "Entfernen"
       removal: "Wird beim Speichern entfernt; das automatische Symbol kommt zurück"
-      searching: "Suche läuft …"
-    logo_options:
-      size: "%{size} px"
-      sources:
-        appstore: "App Store"
-        brandfetch: "Brandfetch"
-        duckduckgo: "DuckDuckGo"
-        google: "Google"
-        googleplay: "Google Play"
-        rustore: "RuStore"
-        yandex: "Yandex"
-      stored: "Gespeichertes Symbol"
-
   email_confirmations:
     new:
       invalid_token: Ungültiger oder abgelaufener Bestätigungslink

@@ -267,7 +267,6 @@ class Family::DataImporterTest < ActiveSupport::TestCase
     account = Account.find(account_id)
 
     assert account.reload.logo_brandfetch?
-    assert_not account.logo_auto_fetchable?
   end
 
   test "an unknown logo selection imports as the automatic one" do

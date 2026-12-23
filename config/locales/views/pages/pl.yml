@@ -1,8 +1,6 @@
 ---
 pl:
   pages:
-    changelog:
-      title: Co nowego
     dashboard:
       cashflow_preview:
         node_labels:
@@ -155,11 +153,6 @@ pl:
         synchronizacja danych kont, przetwarzanie importów i inne operacje utrzymujące
         aktualność Twoich danych finansowych.
       why_required_title: Dlaczego Redis jest wymagany?
-    release_notes_unavailable:
-      body_html: "<p>Nie udało się teraz pobrać najnowszych informacji o wydaniu.
-        Spróbuj ponownie później albo odwiedź bezpośrednio naszą <a href='https://github.com/we-promise/sure/releases'
-        target='_blank' rel='noopener noreferrer'>stronę wydań na GitHubie</a>.</p>"
-      name: Informacje o wydaniu niedostępne
     terms:
       heading: Warunki korzystania z usługi
       placeholder: Treść warunków korzystania z usługi będzie wyświetlana tutaj.

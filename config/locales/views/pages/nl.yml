@@ -24,11 +24,6 @@ nl:
       setup_guide_hint: "Volg onze volledige Docker-installatiehandleiding om Redis te configureren"
       refresh_hint: "Vernieuw deze pagina om door te gaan zodra u Redis heeft geconfigureerd."
       refresh_page: "Pagina vernieuwen"
-    changelog:
-      title: "Wat is er nieuw"
-    release_notes_unavailable:
-      name: "Release notes niet beschikbaar"
-      body_html: "<p>De nieuwste release notes kunnen op dit moment niet worden opgehaald. Probeer het later opnieuw of ga direct naar onze <a href='https://github.com/we-promise/sure/releases' target='_blank' rel='noopener noreferrer'>GitHub-releasepagina</a>.</p>"
     privacy:
       title: "Privacybeleid"
       heading: "Privacybeleid"
@@ -100,15 +95,6 @@ nl:
         group_by_label: "Geldstromen tonen per"
         group_by_category: "Categorie"
         group_by_account: "Account"
-        feedback_prompt: "Vergelijk deze grafiek met het origineel hierboven en laat ons weten of hij er anders uitziet, afgezien van de sortering."
-        positive: "Ziet er goed uit"
-        negative: "Er klopt iets niet"
-        feedback_title: "Feedback op de cashflowgrafiek"
-        feedback_loading: "Feedbackformulier laden…"
-        feedback_unavailable: "Feedback is nu niet beschikbaar. Probeer het later opnieuw."
-        feedback_thanks: "Bedankt voor uw hulp bij het verbeteren van de grafiek!"
-        feedback_privacy: "Uw reactie wordt naar PostHog gestuurd. Beschrijf het probleem zonder rekeningnummers, saldi of andere privé financiële gegevens."
-        feedback_submit: "Feedback versturen"
         sort_label: "Geldstromen sorteren"
         sort_auto: "Automatisch"
         sort_ascending: "Kleinste eerst"

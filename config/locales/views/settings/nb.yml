@@ -22,7 +22,6 @@ nb:
       self_hosting_label: Selvhosting
       tags_label: Tagger
       transactions_section_title: Transaksjoner
-      whats_new_label: Hva er nytt
       ai_prompts_label: AI-instruksjoner
       background_jobs_label: Bakgrunnsjobber
       llm_usage_label: LLM-bruk

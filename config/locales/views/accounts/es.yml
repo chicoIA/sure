@@ -47,25 +47,9 @@ es:
       uploaded: Subido por ti
       yandex: De Yandex
     logo_field:
-      current: actual
-      domain_needed: Introduce el dominio de la entidad, como tbank.ru, para elegir un icono.
-      empty: No se han encontrado iconos para este dominio. Sube el tuyo abajo.
-      pick: Elegir icono
       pending: Se aplicará al guardar
       remove: Quitar
       removal: Se quitará al guardar; vuelve el icono automático
-      searching: Buscando…
-    logo_options:
-      size: "%{size} px"
-      sources:
-        appstore: App Store
-        brandfetch: Brandfetch
-        duckduckgo: DuckDuckGo
-        google: Google
-        googleplay: Google Play
-        rustore: RuStore
-        yandex: Yandex
-      stored: Icono guardado
     set_default:
       depository_only: Solo las cuentas de efectivo y tarjeta de crédito pueden establecerse como predeterminadas.
     destroy:
@@ -87,8 +71,6 @@ es:
       institution_domain_label: Dominio de la institución
       institution_domain_placeholder: ej. chase.com
       institution_domain_hint: Sirve para encontrar el icono de la entidad.
-      institution_domain_missing_logo_key_hint: Sirve para encontrar el icono de la entidad. Los logotipos de Brandfetch no están disponibles porque no hay ningún client ID de Brandfetch configurado.
-      institution_domain_settings_link: Añade uno en los ajustes de Autoalojamiento
       logo_label: Icono
       logo_hint: O sube tu propia imagen PNG, JPEG, GIF, WebP o ICO de hasta 1 MB. Sustituye al logotipo de Brandfetch.
       notes_label: Notas

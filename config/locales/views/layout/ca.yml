@@ -16,9 +16,6 @@ ca:
       resize_right_sidebar: Redimensiona la barra lateral de l'assistent
       skip_to_main: Salta al contingut principal
       insights: Observacions
-      release_highlight:
-        title: Novetats
-        done: Entesos
     auth:
       existing_account: Ja tens un compte?
       no_account: Ets nou a %{product_name}?

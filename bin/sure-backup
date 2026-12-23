@@ -42,7 +42,8 @@ BACKUP_DIR=${BACKUP_DIR_IN_CONTAINER:-/backups}
 STORAGE_DIR=${SURE_STORAGE_DIR:-/rails/storage}
 CONFIG_DIR=${SURE_CONFIG_DIR:-/config}
 STAMP_FILE="${STORAGE_DIR}/.sure-runtime"
-IMAGE_REPO=${SURE_IMAGE_REPO:-ghcr.io/we-promise/sure}
+# This fork is built locally (FORK.md): recover must not bring the upstream image, with its telemetry, back.
+IMAGE_REPO=${SURE_IMAGE_REPO:-local/sure-familia}
 
 BACKUP_SCHEDULE=${BACKUP_SCHEDULE:-0 2 * * *}
 BACKUP_KEEP_DAYS=${BACKUP_KEEP_DAYS:-7}

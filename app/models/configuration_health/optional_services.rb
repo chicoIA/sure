@@ -9,33 +9,12 @@ class ConfigurationHealth::OptionalServices
     end
   end
 
-  LANGFUSE_KEYS = %w[LANGFUSE_PUBLIC_KEY LANGFUSE_SECRET_KEY].freeze
   STRIPE_KEYS = %w[STRIPE_SECRET_KEY STRIPE_WEBHOOK_SECRET].freeze
   STRIPE_PRICES = %w[STRIPE_MONTHLY_PRICE_ID STRIPE_ANNUAL_PRICE_ID].freeze
-  LOGTAIL_KEYS = %w[LOGTAIL_API_KEY LOGTAIL_INGESTING_HOST].freeze
 
   # Returns only static identifiers and status metadata, never setting values.
   def checks
-    [ langfuse, sentry, skylight, stripe, posthog, logtail ]
-  end
-
-  def langfuse
-    environment_service(:langfuse, LANGFUSE_KEYS)
-  end
-
-  def sentry
-    config = Sentry.configuration
-    return service(:sentry, :not_configured) unless config&.dsn.present?
-    return service(:sentry, :disabled, notes: [ :environment_disabled ]) unless config.enabled_in_current_env?
-
-    service(:sentry, :configured)
-  end
-
-  def skylight
-    if ENV["SKYLIGHT_ENABLED"]&.match?(/\Afalse\z/i)
-      return service(:skylight, :disabled, notes: [ :explicitly_disabled ])
-    end
-    environment_service(:skylight, %w[SKYLIGHT_AUTHENTICATION], intended: ENV["SKYLIGHT_ENABLED"].present?)
+    [ stripe ]
   end
 
   def stripe
@@ -45,34 +24,6 @@ class ConfigurationHealth::OptionalServices
     required = self_hosted ? STRIPE_KEYS : STRIPE_KEYS + STRIPE_PRICES
     notes = self_hosted ? [ :self_hosted_checkout_disabled ] : []
     environment_service(:stripe, required, intended: STRIPE_PRICES.any? { |key| ENV[key].present? }, notes: notes)
-  end
-
-  def posthog
-    # Use the boot-loaded values also used by the shared head and feedback helper.
-    # The server client is not gated by the browser's production/development rule.
-    config = Rails.configuration.x.posthog
-    status = if config.api_key.blank?
-      :not_configured
-    elsif config.host.blank?
-      :incomplete
-    else
-      :configured
-    end
-    browser_enabled = config.browser_enabled?
-    notes = browser_enabled ? [] : [ :browser_analytics_disabled ]
-    if Rails.application.config.app_mode.self_hosted?
-      notes << (browser_enabled && config.feedback_enabled ? :shared_feedback_configured : :shared_feedback_disabled)
-    end
-    settings = status == :incomplete ? %w[POSTHOG_HOST] : []
-    service(:posthog, status, settings: settings, notes: notes)
-  end
-
-  def logtail
-    result = environment_service(:logtail, LOGTAIL_KEYS)
-    return result unless result.status == :configured
-    return service(:logtail, :disabled, notes: [ :production_only ]) unless Rails.env.production?
-
-    result
   end
 
   private

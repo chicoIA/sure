@@ -32,7 +32,6 @@ it:
       tags_label: Etichette
       transactions_section_title: Transazioni
       users_label: Utenti
-      whats_new_label: Novità
       api_keys_label: Chiave API
       appearance_label: Aspetto
       bank_sync_label: Sincronizzazione bancaria

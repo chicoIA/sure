@@ -156,7 +156,7 @@ class CashFlowTest < ApplicationSystemTestCase
     assert_selector "#cashflow-preview svg text", text: "Flujo de caja"
     assert_selector "#cashflow-preview svg text", text: "Déficit"
     chart.find("svg text", text: "Déficit", match: :first).hover
-    assert_selector ".chart-tooltip.ph-no-capture", text: "Déficit"
+    assert_selector ".chart-tooltip", text: "Déficit"
     assert_selector "#cashflow-preview svg text", text: "Sankey Groceries"
     account = @user.family.accounts.find_by!(name: "Sankey checking")
     create_transaction(account: account, amount: -1000, date: @month)
@@ -229,13 +229,7 @@ class CashFlowTest < ApplicationSystemTestCase
     assert_selector "#cashflow-preview button[data-sort-order='descending'][aria-pressed='true']"
 
     find("#cashflow-sankey-chart svg text", text: "Sankey Groceries", match: :first).hover
-    assert_selector ".chart-tooltip:not(.ph-no-capture)", text: "Sankey Groceries"
-
-    # Tracking stopped when the page was cached for the visit and must be
-    # live again: the graph fetched after the morph counts as a display.
-    install_posthog_fake
-    find("#cashflow-preview").scroll_to(:center)
-    assert_event_count "sankey_preview_displayed", 1
+    assert_selector ".chart-tooltip", text: "Sankey Groceries"
   end
 
   test "the preview tooltip comes back after a broadcast refresh" do
@@ -258,243 +252,38 @@ class CashFlowTest < ApplicationSystemTestCase
     assert_selector "#cashflow-preview svg:not([data-stale]) .sankey-link"
 
     find("#cashflow-preview g[aria-label^='Sankey Shopping,'] path", match: :first).hover
-    assert_selector ".chart-tooltip.ph-no-capture", text: "Sankey Shopping"
+    assert_selector ".chart-tooltip", text: "Sankey Shopping"
   end
 
-  test "preview displays are counted once and feedback uses PostHog survey question IDs" do
+  test "keyboard expansion preserves section order" do
     sign_in @user
     assert_selector "#cashflow-preview svg .sankey-link"
-    install_posthog_fake
-    find("#cashflow-preview").scroll_to(:center)
-    assert_selector "#cashflow-preview [data-preview-sankey-chart-target='chart'] svg"
-    assert_event_count "sankey_preview_displayed", 1
-    page.execute_script("document.dispatchEvent(new Event('posthog:ready'))")
-    assert_event_count "sankey_preview_displayed", 1
-
-    within "#cashflow-preview" do
-      click_button "Expand", enable_aria_label: true
-    end
-    assert_selector "#cashflow-preview-expanded-dialog[open] svg .sankey-link"
-    assert_selector "[data-section-key='cashflow_sankey'][draggable='false']"
-    assert_event_count "sankey_preview_displayed", 2
-    within "#cashflow-preview-expanded-dialog" do
-      find("button[data-action='DS--dialog#close']").click
-    end
-    assert_selector "[data-section-key='cashflow_sankey'][draggable='true']"
-
-    [ "Looks right", "Something looks wrong" ].each_with_index do |rating, index|
-      within "#cashflow-preview" do
-        click_button rating
-      end
-      within "#cashflow-preview-feedback-dialog" do
-        fill_in "What did not show correctly?", with: "Labels overlap"
-        click_button "Send feedback"
-        assert_text "Thanks for helping improve the chart!"
-        find("button[data-action='DS--dialog#close']").click
-      end
-      assert_event_count "survey sent", index + 1
-      response = page.evaluate_script("window.sankeyEvents.filter(e => e.event === 'survey sent').at(-1).properties")
-      assert_equal rating, response.fetch("$survey_response_rating-id")
-      assert_equal "Labels overlap", response.fetch("$survey_response_feedback-id")
-      assert_equal "test-survey", response.fetch("$survey_id")
-    end
-    assert_event_count "survey shown", 2
-    assert_event_count "survey dismissed", 0
-  end
-
-  test "dismissing feedback does not submit it and absent analytics keeps both charts usable" do
-    sign_in @user
-    assert_selector "#cashflow-preview svg .sankey-link"
-    within "#cashflow-preview" do
-      click_button "Something looks wrong"
-    end
-    within "#cashflow-preview-feedback-dialog" do
-      assert_text "Feedback isn't available right now"
-      find("button[data-action='DS--dialog#close']").click
-    end
-    install_posthog_fake
-    within "#cashflow-preview" do
-      click_button "Something looks wrong"
-    end
-    within "#cashflow-preview-feedback-dialog" do
-      fill_in "What did not show correctly?", with: "Not submitted"
-      find("button[data-action='DS--dialog#close']").click
-    end
-    assert_event_count "survey dismissed", 1
-    assert_event_count "survey sent", 0
-    assert_selector "#cashflow-sankey-chart svg .sankey-link"
-    assert_selector "#cashflow-preview svg .sankey-link"
-  end
-
-  test "collapsed previews do not count until visible and keyboard expansion preserves section order" do
-    sign_in @user
-    assert_selector "#cashflow-preview svg .sankey-link"
-    section = find("[data-section-key='cashflow_sankey']")
-    section.find("[data-dashboard-section-target='button']").click
-    assert_no_selector "#cashflow-preview"
-    install_posthog_fake
-    assert_event_count "sankey_preview_displayed", 0
-    section.find("[data-dashboard-section-target='button']").click
-    find("#cashflow-preview").scroll_to(:center)
-    assert_event_count "sankey_preview_displayed", 1
     within "#cashflow-preview" do
       find_button("Expand", enable_aria_label: true).send_keys(:enter)
     end
-    assert_selector "#cashflow-preview-expanded-dialog[open]"
+    assert_selector "#cashflow-preview-expanded-dialog[open] svg .sankey-link"
+    section = find("[data-section-key='cashflow_sankey'][draggable='false']")
     assert_equal "false", section["aria-grabbed"]
-    assert_event_count "sankey_preview_displayed", 2
+    find("#cashflow-preview-expanded-dialog").find("button[data-action='DS--dialog#close']").click
+    assert_selector "[data-section-key='cashflow_sankey'][draggable='true']"
   end
 
-  test "Turbo snapshots clear preview graphs, floating tooltips, and unsubmitted feedback" do
+  test "Turbo snapshots clear preview graphs and floating tooltips" do
     sign_in @user
     assert_selector "#cashflow-preview svg .sankey-link"
-    install_posthog_fake
     find("#cashflow-preview g[aria-label^='Sankey Shopping,'] path", match: :first).hover
-    assert_selector ".chart-tooltip.ph-no-capture", text: "Sankey Shopping"
-    within "#cashflow-preview" do
-      click_button "Something looks wrong"
-    end
-    within "#cashflow-preview-feedback-dialog" do
-      fill_in "What did not show correctly?", with: "Not submitted"
-    end
+    assert_selector ".chart-tooltip", text: "Sankey Shopping"
     snapshot = page.evaluate_script(<<~JS)
       (() => {
         document.dispatchEvent(new Event('turbo:before-cache'));
         const copy = document.body.cloneNode(true);
         return {
           previewGraphs: copy.querySelectorAll('#cashflow-preview svg .sankey-link').length,
-          tooltips: copy.querySelectorAll('.chart-tooltip.ph-no-capture').length,
-          feedback: copy.querySelector('#cashflow-preview-feedback').value,
           legacyGraph: !!copy.querySelector('#cashflow-sankey-chart svg .sankey-link')
         };
       })()
     JS
-    assert_equal({ "previewGraphs" => 0, "tooltips" => 0, "feedback" => "", "legacyGraph" => true }, snapshot)
-    assert_event_count "survey sent", 0
-    assert_event_count "survey dismissed", 1
-  end
-
-  test "self-hosted displays and feedback use only the separate project" do
-    with_self_hosting do
-      sign_in @user
-      visit root_path(start_date: @month.iso8601, end_date: Date.current.iso8601)
-      assert_selector "#cashflow-preview svg .sankey-link"
-      install_posthog_fake
-      page.execute_script(<<~JS)
-        const shared = window.posthog;
-        window.posthog = {
-          __loaded: true,
-          has_opted_out_capturing: () => false,
-          capture: () => { throw new Error('Wrong analytics destination'); },
-          getSurveys: () => { throw new Error('Wrong survey destination'); },
-          sankeyFeedback: shared
-        };
-        document.dispatchEvent(new Event('posthog:ready'));
-      JS
-      find("#cashflow-preview").scroll_to(:center)
-      assert_event_count "sankey_preview_displayed", 1
-      within "#cashflow-preview" do
-        click_button "Expand", enable_aria_label: true
-      end
-      assert_event_count "sankey_preview_displayed", 2
-      find("#cashflow-preview-expanded-dialog").find("button[data-action='DS--dialog#close']").click
-      within "#cashflow-preview" do
-        click_button "Something looks wrong"
-      end
-      fill_in "cashflow-preview-feedback", with: "The labels overlap"
-      click_button "Send feedback"
-      assert_event_count "survey sent", 1
-      assert page.evaluate_script("window.sankeyEvents.some(e => e.event === 'survey sent' && e.properties.$survey_id === 'test-survey')")
-      find("#cashflow-preview-feedback-dialog").find("button[data-action='DS--dialog#close']").click
-      page.execute_script("document.querySelector('#cashflow-preview').setAttribute('data-sankey-preview-feedback-key-value', '')")
-      within "#cashflow-preview" do
-        click_button "Looks right"
-      end
-      assert_selector "#cashflow-preview-feedback-dialog[open] [role='status']", text: "Feedback isn't available right now"
-      assert_event_count "survey shown", 1
-      assert_event_count "survey sent", 1
-    end
-  end
-
-  test "captures once per graph load and compares each selected period independently" do
-    Rails.configuration.stubs(:app_mode).returns("managed".inquiry)
-    # A previous lifetime marker must no longer suppress comparisons.
-    @user.update!(preferences: @user.preferences.merge("sankey_comparison_result" => "mismatch"))
-    add_refunded_subcategory
-    sign_in @user
-    visit root_path(start_date: @month.iso8601, end_date: Date.current.iso8601)
-    assert_selector "#cashflow-preview svg .sankey-link"
-    install_posthog_fake
-    assert_event_count "new_sankey_mismatch", 1
-    page.execute_script("document.dispatchEvent(new Event('posthog:ready'))")
-    find("#cashflow-preview [data-sankey-preview-target='expandButton']").click
-    find("#cashflow-preview-expanded-dialog").find("button[data-action='DS--dialog#close']").click
-    assert_event_count "new_sankey_mismatch", 1
-    properties = page.evaluate_script("window.sankeyEvents.find(e => e.event === 'new_sankey_mismatch').properties")
-    assert_equal({ "preview_version" => "cash_flow_v1" }, properties)
-
-    # Retrying data within the same controller permits one new comparison.
-    page.execute_script(<<~JS)
-      const preview = document.querySelector('#cashflow-preview');
-      const loader = window.Stimulus.getControllerForElementAndIdentifier(preview.querySelector('[data-controller="cash-flow"]'), 'cash-flow');
-      loader.load();
-    JS
-    assert_event_count "new_sankey_mismatch", 2
-
-    visit root_path(start_date: "1900-01-01", end_date: "1900-01-02")
-    assert_selector "#cashflow-preview[data-sankey-comparison='match']"
-    install_posthog_fake
-    assert_event_count "new_sankey_match", 1
-    assert_event_count "new_sankey_mismatch", 0
-    page.execute_script("document.dispatchEvent(new Event('posthog:ready'))")
-    assert_event_count "new_sankey_match", 1
-  end
-
-  test "feedback buttons highlight the current comparison without analytics and reset on loading" do
-    add_refunded_subcategory
-    sign_in @user
-    visit root_path(start_date: @month.iso8601, end_date: Date.current.iso8601)
-    assert_selector "#cashflow-preview[data-sankey-comparison='mismatch']"
-    positive = "#cashflow-preview button[data-sankey-preview-rating-param='positive']"
-    negative = "#cashflow-preview button[data-sankey-preview-rating-param='negative']"
-    background = ->(selector) { page.evaluate_script("getComputedStyle(document.querySelector(#{selector.to_json})).backgroundColor") }
-    neutral = background.call(positive)
-    assert_not_equal neutral, background.call(negative)
-    page.execute_script(<<~JS)
-      const preview = document.querySelector('#cashflow-preview');
-      const graph = JSON.parse(preview.querySelector('[data-preview-sankey-chart-data-value]').getAttribute('data-preview-sankey-chart-data-value'));
-      preview.setAttribute('data-sankey-preview-legacy-data-value', JSON.stringify(graph));
-      preview.dispatchEvent(new CustomEvent('cash-flow:state', { detail: { state: 'content', ready: true, graph } }));
-    JS
-    assert_selector "#cashflow-preview[data-sankey-comparison='match']"
-    assert_not_equal neutral, background.call(positive)
-    assert_equal neutral, background.call(negative)
-    page.execute_script(<<~JS)
-      document.querySelector('#cashflow-preview').dispatchEvent(new CustomEvent('cash-flow:state', { detail: { state: 'loading', ready: false } }));
-    JS
-    assert_selector "#cashflow-preview[data-sankey-comparison='']"
-    assert_equal neutral, background.call(positive)
-    assert_equal neutral, background.call(negative)
-  end
-
-  test "feedback refreshes stale cached survey definitions on each click" do
-    Rails.configuration.stubs(:app_mode).returns("managed".inquiry)
-    sign_in @user
-    visit root_path(start_date: @month.iso8601, end_date: Date.current.iso8601)
-    assert_selector "#cashflow-preview svg .sankey-link"
-    install_posthog_fake
-    page.execute_script(<<~JS)
-      const getCurrentSurveys = window.posthog.getSurveys;
-      window.posthog.getSurveys = (callback, forceReload) => {
-        if (forceReload) getCurrentSurveys(callback);
-        else callback([]);
-      };
-    JS
-    within "#cashflow-preview" do
-      click_button "Looks right"
-    end
-    assert_selector "#cashflow-preview-feedback-dialog textarea"
-    assert_event_count "survey shown", 1
+    assert_equal({ "previewGraphs" => 0, "legacyGraph" => true }, snapshot)
   end
 
   private
@@ -504,38 +293,5 @@ class CashFlowTest < ApplicationSystemTestCase
       when :label then node.find("text", match: :first).click
       else node.send_keys(activation)
       end
-    end
-
-    def install_posthog_fake
-      page.execute_script(<<~JS)
-        window.sankeyEvents = [];
-        window.posthog = {
-          __loaded: true,
-          has_opted_out_capturing: () => false,
-          capture: (event, properties) => { window.sankeyEvents.push({event, properties}); return {}; },
-          getSurveys: callback => callback([{
-            id: 'test-survey', type: 'api', start_date: '2026-09-14', end_date: null,
-            questions: [
-              {id: 'feedback-id', type: 'open', question: 'What did not show correctly?', optional: true},
-              {id: 'rating-id', type: 'single_choice', choices: ['Looks right', 'Something looks wrong']}
-            ]
-          }])
-        };
-        document.querySelector('#cashflow-preview').setAttribute('data-sankey-preview-survey-id-value', 'test-survey');
-        document.querySelector('#cashflow-preview').setAttribute('data-sankey-preview-feedback-key-value', 'test-public-token');
-        document.dispatchEvent(new Event('posthog:ready'));
-      JS
-    end
-
-    def assert_event_count(event, count)
-      assert_selector "body" do
-        page.evaluate_script("window.sankeyEvents.filter(e => e.event === #{event.to_json}).length") == count
-      end
-    end
-
-    # A subcategory refunded beyond its spending nests under its parent in the
-    # new graph but links straight to Cash Flow in the original, so they differ.
-    def add_refunded_subcategory
-      create_transaction(account: @account, category: @child, amount: -80, date: @month)
     end
 end
