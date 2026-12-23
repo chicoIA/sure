@@ -51,6 +51,10 @@ RUN bundle install \
 # Copy application code
 COPY . .
 
+# Upstream's release workflow writes this file. Without it the app reports 0.0.0 and sure-backup refuses to run.
+ARG SURE_VERSION
+RUN test -n "${SURE_VERSION}" && printf '%s\n' "${SURE_VERSION}" > .sure-version
+
 # Precompile bootsnap code for faster boot times
 RUN bundle exec bootsnap precompile -j 0 app/ lib/
 

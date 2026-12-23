@@ -17,7 +17,8 @@ The public demo monitoring API key is refused.
 Know before you use it:
 
 - **Build the image yourself.** `compose.example.yml`, `compose.example.ai.yml` and the Helm chart still point to the upstream image, which has
-  the telemetry. Tag yours `local/sure-familia:<version in .sure-version>`: that is the name `sure-backup recover` looks for.
+  the telemetry. Pass `--build-arg SURE_VERSION=2026.12.9`
+  (backups need it) and tag it `local/sure-familia:2026.12.9`: that is the name `sure-backup recover` looks for.
 - Keep uploads on local disk or `generic_s3`. The browser policy blocks images served straight from Amazon S3, Cloudflare R2 or Google.
 - Remote logos that a bank, price provider or import brings show as broken images.
 - The mobile app in `mobile/` is unchanged and starts pointed at `demo.sure.am`. Use the web app.
