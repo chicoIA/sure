@@ -557,8 +557,13 @@ class Entry < ApplicationRecord
     Balance::TrendCalculator.new(self, entries, balances).trend
   end
 
+  # Entries the family's own expense agent writes through the API carry an
+  # external_id only so a repeated request does not create them twice. No bank
+  # feed owns them, and the agent reads edits back, so they stay editable.
+  FAMILY_AGENT_SOURCE = "agente-financeiro".freeze
+
   def linked?
-    external_id.present?
+    external_id.present? && source != FAMILY_AGENT_SOURCE
   end
 
   # A manually entered entry dated after today (e.g. an upcoming bill or
