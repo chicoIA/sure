@@ -334,6 +334,19 @@ class TransactionsControllerTest < ActionDispatch::IntegrationTest
     assert_redirected_to account_url(first_entry.account)
   end
 
+  test "amount and date stay editable on an entry written by the family's expense agent" do
+    { "agente-financeiro" => 0, "plaid" => 1 }.each do |source, locked|
+      entry = create_transaction(account: accounts(:depository), external_id: "expense-#{source}", source: source)
+
+      get transaction_url(entry)
+
+      assert_response :success
+      assert_select "input[name='entry[amount]']", count: 1
+      assert_select "input[name='entry[amount]'][disabled]", count: locked
+      assert_select "input[name='entry[date]'][disabled]", count: locked
+    end
+  end
+
   test "the idempotency key does not mark the created transaction as provider-linked" do
     # Regression test: the idempotency key must not be stored in
     # external_id/source (Entry#linked? = external_id.present?), or a plain
